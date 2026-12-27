@@ -34,7 +34,7 @@
     <sys:String x:Key="LOCGlassniteLegendPrevNextGame">Poprzednia / następna gra</sys:String>
     <sys:String x:Key="LOCGlassniteTimeHoursFormat">{0}h {1}m</sys:String>
     <sys:String x:Key="LOCGlassniteTimeMinutesFormat">{0}m</sys:String>
-    <sys:String x:Key="LOCGlassnitePercentFormat">{0}%</sys:String>    <!-- Opcje motywu (Theme Options) -->
+    <sys:String x:Key="LOCGlassnitePercentFormat">{0}%</sys:String>    <!-- Opcje motywu (Glassnite Options) -->
     <sys:String x:Key="LOCGlassniteOptGlass">Odcień szkła</sys:String>
     <sys:String x:Key="LOCGlassniteOptLarge">Duża</sys:String>
     <sys:String x:Key="LOCGlassniteOptNormal">Normalna</sys:String>
@@ -62,8 +62,8 @@
     <sys:String x:Key="LOCGlassniteOptHltbMain">HLTB na ekranie głównym</sys:String>
     <sys:String x:Key="LOCGlassniteOptHidden">Ukryty</sys:String>
     <sys:String x:Key="LOCGlassniteOptRail">Lista gier w szczegółach</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">Zainstaluj dodatek Theme Options</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite korzysta z niego przy ustawieniach: odcieniu szkła, wielkości tekstu, wyglądzie listy, rozmyciu, wydajności i HLTB. Znajdź Theme Options w przeglądarce dodatków Playnite, zainstaluj go i uruchom Playnite ponownie.</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">Zainstaluj dodatek Glassnite Options</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite korzysta z niego przy ustawieniach: odcieniu szkła, wielkości tekstu, wyglądzie listy, rozmyciu, wydajności i HLTB. Pobierz Glassnite Options ze strony wydania Glassnite na GitHubie, zainstaluj go i uruchom Playnite ponownie.</sys:String>
     <sys:String x:Key="LOCGlassniteAchievements">Osiągnięcia</sys:String>
     <sys:String x:Key="LOCGlassniteAchUnlocked">odblokowane</sys:String>
     <sys:String x:Key="LOCGlassniteAchCompleted">ukończenia</sys:String>
@@ -75,4 +75,5 @@
     <sys:String x:Key="LOCGlassniteOptMedium">Średnie</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">Mocne</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">Rozmycie za kartami</sys:String>
+    <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

@@ -35,7 +35,7 @@
     <sys:String x:Key="LOCGlassniteTimeHoursFormat">{0}小时{1}分</sys:String>
     <sys:String x:Key="LOCGlassniteTimeMinutesFormat">{0}分</sys:String>
     <sys:String x:Key="LOCGlassnitePercentFormat">{0}%</sys:String>
-    <!-- Opcje motywu (Theme Options) -->
+    <!-- Opcje motywu (Glassnite Options) -->
     <sys:String x:Key="LOCGlassniteOptGlass">玻璃色调</sys:String>
     <sys:String x:Key="LOCGlassniteOptLarge">大</sys:String>
     <sys:String x:Key="LOCGlassniteOptNormal">标准</sys:String>
@@ -63,8 +63,8 @@
     <sys:String x:Key="LOCGlassniteOptHltbMain">主屏幕上的 HLTB</sys:String>
     <sys:String x:Key="LOCGlassniteOptHidden">隐藏</sys:String>
     <sys:String x:Key="LOCGlassniteOptRail">详情中的游戏列表</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">请安装 Theme Options 扩展</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite 用它来提供设置：玻璃色调、文字大小、游戏列表样式、模糊、性能和 HLTB。请在 Playnite 的附加组件浏览器中找到 Theme Options，安装后重启 Playnite。</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">请安装 Glassnite Options 扩展</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite 用它来提供设置：玻璃色调、文字大小、游戏列表样式、模糊、性能和 HLTB。请从 GitHub 的 Glassnite 发布页下载 Glassnite Options，安装后重启 Playnite。</sys:String>
     <sys:String x:Key="LOCGlassniteAchievements">成就</sys:String>
     <sys:String x:Key="LOCGlassniteAchUnlocked">已解锁</sys:String>
     <sys:String x:Key="LOCGlassniteAchCompleted">已完成</sys:String>
@@ -76,4 +76,5 @@
     <sys:String x:Key="LOCGlassniteOptMedium">中</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">强</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">卡片背后模糊</sys:String>
+    <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

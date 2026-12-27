@@ -38,21 +38,30 @@
                           d:DesignHeight="{StaticResource DesignHeight}"
                           d:DataContext="{x:Static DesignMainViewModel.DesignIntance}"
                           TextElement.FontFamily="{DynamicResource TkFontFamily}">
+                        <!-- Sonda otwartego okna Glassnite Options: gdy dodatek ustawi TkOptionsOverlayVisibility=Collapsed,
+                             ekran główny nie przyciemnia się i nie zamraża w BitmapCache, więc lewa lista gier odświeża się na żywo. -->
+                        <FrameworkElement x:Name="OptionsOverlayProbe" Width="0" Height="0" IsHitTestVisible="False"
+                                          Visibility="{DynamicResource TkOptionsOverlayVisibility}" />
                         <Grid x:Name="PART_ViewHost" Background="{DynamicResource TkBackgroundBrush}">
                             <!-- Pod otwartym oknem (menu, komunikat, ustawienia…) ekran główny jest zapamiętany jako gotowy obraz
                                  (BitmapCache): okna Playnite i ekran główny rysuje ten sam wątek, a narastające przyciemnienie na cały ekran
                                  kazało co klatkę przerysowywać szkło i cienie kart (pomiar 03.12.2026: klatki otwierania menu co 60–90 ms,
-                                 z obrazem co ok. 5 ms). Obraz powstaje raz, gdy główne okno traci aktywność, i znika po powrocie. -->
+                                 z obrazem co ok. 5 ms). Obraz powstaje raz, gdy główne okno traci aktywność (poza Glassnite Options,
+                                 które pokazuje lewą listę gier na żywo), i znika po powrocie. -->
                             <Grid.Style>
                                 <Style TargetType="Grid">
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False" />
+                                                <Condition Binding="{Binding Visibility, ElementName=OptionsOverlayProbe}" Value="Visible" />
+                                            </MultiDataTrigger.Conditions>
                                             <Setter Property="CacheMode">
                                                 <Setter.Value>
                                                     <BitmapCache EnableClearType="False" SnapsToDevicePixels="False" />
                                                 </Setter.Value>
                                             </Setter>
-                                        </DataTrigger>
+                                        </MultiDataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </Grid.Style>
@@ -209,6 +218,8 @@
                             <FadeImage x:Name="PART_ImageBackground" IsHitTestVisible="False" ClipToBounds="True"
                                        AnimationEnabled="{DynamicResource TkBackgroundFadeEnabled}"
                                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                            <!-- Automatyczne przyciemnienie bardzo jasnych tapet (Glassnite Options, AdaptiveBackdrop; bez dodatku przezroczyste) -->
+                            <Rectangle Fill="{DynamicResource TkBackgroundDimBrush}" IsHitTestVisible="False" />
 
                             <!-- ===== Cienie kart ===== -->
                             <Grid IsHitTestVisible="False">
@@ -260,6 +271,8 @@
                                             <ScaleTransform ScaleX="1.04" ScaleY="1.04" />
                                         </Rectangle.RenderTransform>
                                     </Rectangle>
+                                    <!-- To samo przyciemnienie jasnych tapet nad rozmytym szkłem (nie przelicza BlurEffect w czasie animacji) -->
+                                    <Rectangle Fill="{DynamicResource TkBackgroundDimBrush}" />
                                 </Grid>
                             </Grid>
 
@@ -491,6 +504,29 @@
                                         <ButtonEx x:Name="PART_ButtonProgramUpdate" Style="{StaticResource TkIconButton}" Margin="0,0,14,0">
                                             <TextBlock Style="{StaticResource TkIconGlyph}" Text="&#xE896;" />
                                         </ButtonEx>
+                                        <!-- Oddzielony przycisk ustawień motywu Glassnite Options (widoczny, gdy dodatek jest zainstalowany) -->
+                                        <StackPanel x:Name="TkOptionsButtonGroup" Orientation="Horizontal" VerticalAlignment="Center"
+                                                    Visibility="{DynamicResource TkOptionsButtonVisibility}">
+                                            <Border Width="2" Height="26" CornerRadius="1" Margin="8,0,22,0"
+                                                    VerticalAlignment="Center" Background="{DynamicResource TkLineBrush}"
+                                                    IsHitTestVisible="False" Focusable="False" />
+                                            <ButtonEx x:Name="TkOptionsButton" Style="{StaticResource TkOptionsIconButton}"
+                                                      Command="{DynamicResource TkOpenOptionsCommand}"
+                                                      AutomationProperties.Name="{DynamicResource LOCGlassniteOptionsButton}">
+                                                <Grid Width="48" Height="48">
+                                                    <Path Data="{StaticResource TkOptionsIconGeometry}"
+                                                          Width="22" Height="22" Stretch="Uniform"
+                                                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ButtonBase}}"
+                                                          StrokeThickness="1.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                                          HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    <!-- Znaczek nowej wersji Glassnite (ustawiany przez dodatek do czasu aktualizacji) -->
+                                                    <Ellipse Width="12" Height="12" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-2,-2,0"
+                                                             Fill="{DynamicResource TkAccentBrush}"
+                                                             Stroke="{DynamicResource TkBackgroundBrush}" StrokeThickness="2"
+                                                             Visibility="{DynamicResource TkUpdateBadgeVisibility}" />
+                                                </Grid>
+                                            </ButtonEx>
+                                        </StackPanel>
                                     </StackPanel>
 
                                     <!-- b) Nagłówek presetu: [LB] Nazwa presetu [RB] ..... liczba gier -->
@@ -1041,9 +1077,22 @@
                                              Górna (440): zegar, logo i linia info, wyśrodkowane w pionie w miejscu pod zegarem;
                                              dolna (458): opis i przyciski. Zawartość tafli do wyboru później (integracja z dodatkami). -->
                                         <FrameworkElement x:Name="RightLayoutProbe" Visibility="Collapsed" Tag="{DynamicResource TkMainRightLayout}" />
+                                        <!-- Sonda integracji z wtyczką Feelings! (bezpieczna bez wtyczki: FallbackValue=False) -->
+                                        <FrameworkElement x:Name="MainHasFeelings" Visibility="Collapsed">
+                                            <FrameworkElement.Style>
+                                                <Style TargetType="FrameworkElement">
+                                                    <Setter Property="Tag" Value="No" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{PluginSettings Plugin=Feelings, Path=HasRating, FallbackValue=False}" Value="True">
+                                                            <Setter Property="Tag" Value="Yes" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </FrameworkElement.Style>
+                                        </FrameworkElement>
 
-                                        <!-- Logo i linia info. Przy podziale cała górna tafla (440, treść zaczyna się wtedy na górze tafli),
-                                             więc grupa jest wyśrodkowana w pionie w tafli, jak logo w bloku szczegółów -->
+                                        <!-- Logo i linia info (a gdy gra ma ocenę Feelings!, także blok Feelings! pod spodem).
+                                             Przy podziale cała górna tafla (440, treść zaczyna się na górze tafli). -->
                                         <Grid Grid.Row="0" Grid.RowSpan="2">
                                             <Grid.Style>
                                                 <Style TargetType="Grid">
@@ -1054,12 +1103,28 @@
                                                     </Style.Triggers>
                                                 </Style>
                                             </Grid.Style>
+                                            <!-- Ścieżka loga EML (wspólna dla obu wariantów górnej tafli; znacznik Api rozwiązuje się przy tworzeniu widoku) -->
+                                            <TextBlock x:Name="ConfigPath" Visibility="Collapsed" Text="{Api Paths.ConfigurationPath}" />
+                                            <TextBlock x:Name="LogoPath" Visibility="Collapsed">
+                                                <TextBlock.Text>
+                                                    <MultiBinding StringFormat="{}{0}\ExtraMetadata\games\{1}\Logo.png" FallbackValue="" TargetNullValue="">
+                                                        <Binding Path="Text" ElementName="ConfigPath" />
+                                                        <Binding Path="SelectedGame.Id" />
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+
+                                        <!-- Wariant domyślny (brak danych z Feelings! albo brak wtyczki): wyśrodkowane logo i linia info -->
                                         <StackPanel>
                                             <StackPanel.Style>
                                                 <Style TargetType="StackPanel">
+                                                    <Setter Property="Visibility" Value="Visible" />
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding Tag, ElementName=RightLayoutProbe}" Value="Split">
                                                             <Setter Property="VerticalAlignment" Value="Center" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Tag, ElementName=MainHasFeelings}" Value="Yes">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
@@ -1080,18 +1145,6 @@
                                                     </Style.Triggers>
                                                 </Style>
                                             </Grid.Style>
-                                            <!-- Folder danych Playnite: znacznik Api rozwiązuje się dopiero przy tworzeniu widoku.
-                                                 ({x:Static sdk:API.Instance} był pusty, bo Playnite wczytuje motyw, zanim go ustawi.)
-                                                 Bez gry wiązanie daje pusty tekst, więc nic nie jest wczytywane. -->
-                                            <TextBlock x:Name="ConfigPath" Visibility="Collapsed" Text="{Api Paths.ConfigurationPath}" />
-                                            <TextBlock x:Name="LogoPath" Visibility="Collapsed">
-                                                <TextBlock.Text>
-                                                    <MultiBinding StringFormat="{}{0}\ExtraMetadata\games\{1}\Logo.png" FallbackValue="" TargetNullValue="">
-                                                        <Binding Path="Text" ElementName="ConfigPath" />
-                                                        <Binding Path="SelectedGame.Id" />
-                                                    </MultiBinding>
-                                                </TextBlock.Text>
-                                            </TextBlock>
                                             <Image x:Name="LogoImage" MaxHeight="150" MaxWidth="640" Stretch="Uniform"
                                                    HorizontalAlignment="Center" Margin="0,0,0,30"
                                                    RenderOptions.BitmapScalingMode="Fant"
@@ -1134,6 +1187,138 @@
                                             </TextBlock>
                                         </StackPanel>
                                         </StackPanel>
+
+                                        <!-- Wariant z Feelings! (gdy gra ma ocenę): wyśrodkowane mniejsze logo + jedna pozioma linia info
+                                             (biblioteka · platformy · stan) nad poziomym separatorem 1 px i sekcją Feelings!.
+                                             Margin górny 108 gwarantuje wyraźny odstęp od zegara (dół zegara ~91 Normal / ~100 TextLarge)
+                                             także przy długim cytacie i notatce sesji. -->
+                                        <Grid Margin="0,108,0,18">
+                                            <Grid.Style>
+                                                <Style TargetType="Grid">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Tag, ElementName=MainHasFeelings}" Value="Yes">
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Grid.Style>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <!-- Wyśrodkowane mniejsze logo gry (znika bez logo lub bez EML) -->
+                                                <Grid x:Name="LogoCompactHost" HorizontalAlignment="Center" Margin="0,0,0,10">
+                                                    <Grid.Style>
+                                                        <Style TargetType="Grid">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Source, ElementName=LogoCompactImage}" Value="{x:Null}">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{PluginStatus Plugin=ExtraMetadataLoader_705fdbca-e1fc-4004-b839-1d040b8b4429, Status=Installed}" Value="False">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Grid.Style>
+                                                    <Image x:Name="LogoCompactImage" MaxHeight="76" MaxWidth="360" Stretch="Uniform"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                           RenderOptions.BitmapScalingMode="Fant"
+                                                           Effect="{StaticResource TkLogoShadowEffect}"
+                                                           Source="{Binding Text, ElementName=LogoPath, Converter={StaticResource TkCachedImageConverter}}">
+                                                        <Image.CacheMode><BitmapCache EnableClearType="False" SnapsToDevicePixels="False" /></Image.CacheMode>
+                                                    </Image>
+                                                </Grid>
+
+                                                <!-- Biblioteka · platformy · stan instalacji w jednym wierszu obok siebie (skalowane tylko w dół przy bardzo długich nazwach) -->
+                                                <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center" Margin="0,0,0,16">
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                        <TextBlock x:Name="InfoCompactLibrary" Style="{StaticResource TkCardTextMuted}" FontSize="{DynamicResource TkFont17}"
+                                                                   Text="{Binding SelectedGame.Library}">
+                                                            <TextBlock.Visibility>
+                                                                <Binding Path="SelectedGame.Library" Converter="{StaticResource StringNullOrEmptyToVisibilityConverter}" FallbackValue="Collapsed" />
+                                                            </TextBlock.Visibility>
+                                                        </TextBlock>
+                                                        <TextBlock Style="{StaticResource TkCardTextMuted}" FontSize="{DynamicResource TkFont17}" Text=" · " Visibility="{Binding Visibility, ElementName=InfoCompactLibrary}" />
+                                                        <TextBlock x:Name="InfoCompactPlatforms" Style="{StaticResource TkCardTextMuted}" FontSize="{DynamicResource TkFont17}"
+                                                                   Text="{Binding SelectedGame.Platforms, Converter={StaticResource ListToStringConverter}, ConverterParameter=', '}">
+                                                            <TextBlock.Visibility>
+                                                                <Binding Path="SelectedGame.Platforms" Converter="{StaticResource ICollectionNullOrEmptyToVisibilityConverter}" FallbackValue="Collapsed" />
+                                                            </TextBlock.Visibility>
+                                                        </TextBlock>
+                                                        <TextBlock Style="{StaticResource TkCardTextMuted}" FontSize="{DynamicResource TkFont17}" Text=" · " Visibility="{Binding Visibility, ElementName=InfoCompactPlatforms}" />
+                                                        <TextBlock FontSize="{DynamicResource TkFont17}">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock" BasedOn="{StaticResource TkCardTextMuted}">
+                                                                    <Setter Property="Text" Value="{DynamicResource LOCGlassniteInstalled}" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding SelectedGame.IsInstalled}" Value="False">
+                                                                            <Setter Property="Text" Value="{DynamicResource LOCGlassniteNotInstalled}" />
+                                                                            <Setter Property="Foreground" Value="{DynamicResource TkAccentBrush}" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                    </StackPanel>
+                                                </Viewbox>
+
+                                                <!-- Sekcja Feelings!: bez ramki, oddzielona od logo i danych poziomym separatorem 1 px (jak TopDivider w szczegółach) -->
+                                                <Border x:Name="MainFeelingsCard" BorderThickness="0,1,0,0"
+                                                        BorderBrush="{DynamicResource TkLineBrush}" Background="Transparent"
+                                                        Padding="0,16,0,0" SnapsToDevicePixels="True" ClipToBounds="True">
+                                                    <DockPanel LastChildFill="True">
+                                                        <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center" MaxWidth="156">
+                                                            <TextBlock Text="{DynamicResource LOCFeelingsTitle}" Style="{StaticResource TkCardTextMuted}"
+                                                                       FontSize="{DynamicResource TkFont14}" Opacity="0.72"
+                                                                       Margin="0,0,0,2" TextTrimming="CharacterEllipsis" />
+                                                            <TextBlock Text="{PluginSettings Plugin=Feelings, Path=Archetype, Mode=OneWay, FallbackValue=''}"
+                                                                       Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont18}" FontWeight="SemiBold"
+                                                                       TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
+                                                        </StackPanel>
+                                                        <Border DockPanel.Dock="Left" Width="1" Margin="14,2,16,2"
+                                                                Background="{DynamicResource TkLineBrush}" SnapsToDevicePixels="True" />
+                                                        <StackPanel VerticalAlignment="Center">
+                                                            <TextBlock x:Name="MainFeelingsVerdictText"
+                                                                       Tag="{PluginSettings Plugin=Feelings, Path=Verdict, Mode=OneWay, FallbackValue='', TargetNullValue=''}"
+                                                                       Text="{Binding Tag, RelativeSource={RelativeSource Self}, StringFormat='„{0}”'}"
+                                                                       FontSize="{DynamicResource TkFont17}" FontStyle="Italic"
+                                                                       TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="116">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource TkCardText}">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                        <Style.Triggers>
+                                                                            <Trigger Property="Tag" Value="">
+                                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                            </Trigger>
+                                                                            <Trigger Property="Tag" Value="{x:Null}">
+                                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                            </Trigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                            <TextBlock x:Name="MainFeelingsSessionText"
+                                                                       Tag="{PluginSettings Plugin=Feelings, Path=SessionNote, Mode=OneWay, FallbackValue='', TargetNullValue=''}"
+                                                                       Text="{Binding Tag, RelativeSource={RelativeSource Self}, StringFormat='— {0}'}"
+                                                                       FontSize="{DynamicResource TkFont15}" Opacity="0.88"
+                                                                       TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="46" Margin="0,6,0,0">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource TkCardTextMuted}">
+                                                                        <Setter Property="Visibility" Value="Visible" />
+                                                                        <Style.Triggers>
+                                                                            <Trigger Property="Tag" Value="">
+                                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                            </Trigger>
+                                                                            <Trigger Property="Tag" Value="{x:Null}">
+                                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                                            </Trigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                        </StackPanel>
+                                                    </DockPanel>
+                                                </Border>
+                                            </StackPanel>
+                                        </Grid>
                                         </Grid>
 
                                         <!-- Wiersz 2 (gatunki) pusty: linia gatunków usunięta 29.11.2026 (decyzja Adriana);
@@ -1719,44 +1904,50 @@
 
                         <!-- ===== Przyciemnienie pod oknami Playnite (menu, komunikaty, ustawienia…) =====
                              Okna Playnite mają przezroczyste tło, którego motyw nie zmieni, więc przyciemnia ekran główny:
-                             gdy otwarte jest okno, główne okno traci aktywność (IsActive). Przyciemnienie narasta w 160 ms razem
-                             z otwieraniem okna (zwykły prostokąt bez efektów, więc koszt jest pomijalny); znika od razu. -->
-                        <Rectangle Fill="{DynamicResource TkOverlayBrush}" IsHitTestVisible="False">
-                            <Rectangle.Style>
-                                <Style TargetType="Rectangle">
-                                    <Setter Property="Visibility" Value="Collapsed" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
-                                            <Setter Property="Visibility" Value="Visible" />
-                                            <DataTrigger.EnterActions>
-                                                <BeginStoryboard>
-                                                    <Storyboard>
-                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.3">
-                                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
-                                                        </DoubleAnimation>
-                                                    </Storyboard>
-                                                </BeginStoryboard>
-                                            </DataTrigger.EnterActions>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Rectangle.Style>
-                        </Rectangle>
+                             gdy otwarte jest okno, główne okno traci aktywność (IsActive). Przyciemnienie narasta w 300 ms razem
+                             z otwieraniem okna (zwykły prostokąt bez efektów, więc koszt jest pomijalny); znika od razu.
+                             Dla okna Glassnite Options (TkOptionsOverlayVisibility=Collapsed) jest ukryte, żeby lewa karta listy gier
+                             pozostała w pełni czytelna i pokazywała zmiany na żywo. -->
+                        <Grid Visibility="{DynamicResource TkOptionsOverlayVisibility}" IsHitTestVisible="False">
+                            <Rectangle Fill="{DynamicResource TkOverlayBrush}" IsHitTestVisible="False">
+                                <Rectangle.Style>
+                                    <Style TargetType="Rectangle">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                                <DataTrigger.EnterActions>
+                                                    <BeginStoryboard>
+                                                        <Storyboard>
+                                                            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.3">
+                                                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                                            </DoubleAnimation>
+                                                        </Storyboard>
+                                                    </BeginStoryboard>
+                                                </DataTrigger.EnterActions>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Rectangle.Style>
+                            </Rectangle>
+                        </Grid>
 
-                        <!-- ===== Przypomnienie o dodatku Theme Options =====
-                             Motyw nie może wysłać powiadomienia Playnite (brak kodu), więc przy każdym uruchomieniu bez
-                             Theme Options pokazuje własny komunikat u góry ekranu: pojawia się po 0,8 s, stoi 5 s i gaśnie.
-                             Z zainstalowanym dodatkiem jest zwinięty (PluginStatus). Bez fokusu i bez myszy. -->
-                        <Border x:Name="ThemeOptionsReminder" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="40,64,40,0"
+                        <!-- ===== Przypomnienie o dodatku Glassnite Options =====
+                             Bez dodatku Glassnite Options motyw działa na wartościach domyślnych i pokazuje ten komunikat
+                             przy starcie (po 0,8 s stoi 5 s i gaśnie). Z zainstalowanym dodatkiem TkOptionsMissingVisibility = Collapsed. -->
+                        <Border x:Name="GlassniteOptionsReminder" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="40,64,40,0"
                                 MaxWidth="900" Padding="30,20,34,22" CornerRadius="24" Opacity="0"
+                                Visibility="{DynamicResource TkOptionsMissingVisibility}"
                                 Background="{DynamicResource TkWindowBrush}" BorderBrush="{DynamicResource TkLineBrush}" BorderThickness="2"
-                                Effect="{DynamicResource TkWindowShadowEffect}" IsHitTestVisible="False" Focusable="False">
+                                IsHitTestVisible="False" Focusable="False">
                             <Border.Style>
                                 <Style TargetType="Border">
+                                    <Setter Property="Uid" Value="{DynamicResource TkWindowShadowState}" />
+                                    <Setter Property="Effect" Value="{DynamicResource TkWindowShadowEffect}" />
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{PluginStatus Plugin=ThemeOptions_904cbf3b-573f-48f8-9642-0a09d05c64ef, Status=Installed}" Value="True">
-                                            <Setter Property="Visibility" Value="Collapsed" />
-                                        </DataTrigger>
+                                        <Trigger Property="Uid" Value="Off">
+                                            <Setter Property="Effect" Value="{x:Null}" />
+                                        </Trigger>
                                     </Style.Triggers>
                                 </Style>
                             </Border.Style>

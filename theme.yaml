@@ -3,9 +3,15 @@ Mode: Fullscreen
 Id: Glassnite
 Name: Glassnite
 Author: Ad1Bb
-Version: 1.0.0
+Version: 1.1.0
 Links:
   - Name: GitHub
-    Url: https://github.com/Ad1Bb/Glassnite
+    Url: https://github.com/Ad1Bb/Glassnite-Fullscreen
+  - Name: Latest Release
+    Url: https://github.com/Ad1Bb/Glassnite-Fullscreen/releases/latest
+  - Name: Issues
+    Url: https://github.com/Ad1Bb/Glassnite-Fullscreen/issues
+  - Name: Glassnite Desktop
+    Url: https://github.com/Ad1Bb/Glassnite-Desktop
   - Name: Ad1Bb on GitHub
     Url: https://github.com/Ad1Bb

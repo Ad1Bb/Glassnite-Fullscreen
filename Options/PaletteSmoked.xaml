@@ -58,6 +58,7 @@
     <!-- Cień pod tekstem w kartach (szkło jasne lub przydymione) -->
     <DropShadowEffect x:Key="TkCardTextEffect" ShadowDepth="1" Direction="270" BlurRadius="6" Color="#FF000000" Opacity="0.5" />
     <sys:Boolean x:Key="TkTextShadowEnabled">True</sys:Boolean>
+    <sys:String x:Key="TkTextShadowState">On</sys:String>
     
     <!-- Klucze motywu Default przemapowane na role (okna i kontrolki, których motyw nie przerabia) -->
     <Color x:Key="TextColor">#FFFFFFFF</Color>

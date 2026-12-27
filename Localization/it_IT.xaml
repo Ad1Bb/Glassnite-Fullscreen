@@ -35,7 +35,7 @@
     <sys:String x:Key="LOCGlassniteTimeHoursFormat">{0} h {1} min</sys:String>
     <sys:String x:Key="LOCGlassniteTimeMinutesFormat">{0} min</sys:String>
     <sys:String x:Key="LOCGlassnitePercentFormat">{0}%</sys:String>
-    <!-- Opcje motywu (Theme Options) -->
+    <!-- Opcje motywu (Glassnite Options) -->
     <sys:String x:Key="LOCGlassniteOptGlass">Tonalità del vetro</sys:String>
     <sys:String x:Key="LOCGlassniteOptLarge">Grande</sys:String>
     <sys:String x:Key="LOCGlassniteOptNormal">Normale</sys:String>
@@ -63,8 +63,8 @@
     <sys:String x:Key="LOCGlassniteOptHltbMain">HLTB nella schermata principale</sys:String>
     <sys:String x:Key="LOCGlassniteOptHidden">Nascosto</sys:String>
     <sys:String x:Key="LOCGlassniteOptRail">Elenco giochi nei dettagli</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">Installa l'estensione Theme Options</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite la usa per le sue impostazioni: tonalità del vetro, dimensione del testo, elenco giochi, sfocatura, prestazioni e HLTB. Cerca Theme Options nel browser dei componenti aggiuntivi di Playnite, installala e riavvia Playnite.</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">Installa l&apos;estensione Glassnite Options</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite la usa per le sue impostazioni: tonalità del vetro, dimensione del testo, elenco giochi, sfocatura, prestazioni e HLTB. Scarica Glassnite Options dalla pagina delle release di Glassnite su GitHub, installala e riavvia Playnite.</sys:String>
     <sys:String x:Key="LOCGlassniteAchievements">Obiettivi</sys:String>
     <sys:String x:Key="LOCGlassniteAchUnlocked">sbloccati</sys:String>
     <sys:String x:Key="LOCGlassniteAchCompleted">completato</sys:String>
@@ -76,4 +76,5 @@
     <sys:String x:Key="LOCGlassniteOptMedium">Media</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">Alta</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">Sfocatura dietro le schede</sys:String>
+    <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

@@ -35,7 +35,7 @@
     <sys:String x:Key="LOCGlassniteTimeHoursFormat">{0} ч {1} мин</sys:String>
     <sys:String x:Key="LOCGlassniteTimeMinutesFormat">{0} мин</sys:String>
     <sys:String x:Key="LOCGlassnitePercentFormat">{0}%</sys:String>
-    <!-- Opcje motywu (Theme Options) -->
+    <!-- Opcje motywu (Glassnite Options) -->
     <sys:String x:Key="LOCGlassniteOptGlass">Оттенок стекла</sys:String>
     <sys:String x:Key="LOCGlassniteOptLarge">Крупный</sys:String>
     <sys:String x:Key="LOCGlassniteOptNormal">Обычный</sys:String>
@@ -63,8 +63,8 @@
     <sys:String x:Key="LOCGlassniteOptHltbMain">HLTB на главном экране</sys:String>
     <sys:String x:Key="LOCGlassniteOptHidden">Скрыто</sys:String>
     <sys:String x:Key="LOCGlassniteOptRail">Список игр в подробностях</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">Установите расширение Theme Options</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite использует его для настроек: оттенок стекла, размер текста, список игр, размытие, производительность и HLTB. Найдите Theme Options в обозревателе дополнений Playnite, установите его и перезапустите Playnite.</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">Установите расширение Glassnite Options</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite использует его для настроек: оттенок стекла, размер текста, список игр, размытие, производительность и HLTB. Скачайте Glassnite Options со страницы релизов Glassnite на GitHub, установите его и перезапустите Playnite.</sys:String>
     <sys:String x:Key="LOCGlassniteAchievements">Достижения</sys:String>
     <sys:String x:Key="LOCGlassniteAchUnlocked">получено</sys:String>
     <sys:String x:Key="LOCGlassniteAchCompleted">выполнено</sys:String>
@@ -76,4 +76,5 @@
     <sys:String x:Key="LOCGlassniteOptMedium">Среднее</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">Сильное</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">Размытие за карточками</sys:String>
+    <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

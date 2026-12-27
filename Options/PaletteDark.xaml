@@ -55,8 +55,8 @@
     </RadialGradientBrush>
     <!-- Poświata fokusu (cień bez przesunięcia) -->
     <DropShadowEffect x:Key="TkFocusGlowEffect" ShadowDepth="0" BlurRadius="30" Color="#FFFFFFFF" Opacity="0.451" />
-    <x:Null x:Key="TkCardTextEffect" />
     <sys:Boolean x:Key="TkTextShadowEnabled">False</sys:Boolean>
+    <sys:String x:Key="TkTextShadowState">Off</sys:String>
     
     <!-- Klucze motywu Default przemapowane na role (okna i kontrolki, których motyw nie przerabia) -->
     <Color x:Key="TextColor">#FFFFFFFF</Color>

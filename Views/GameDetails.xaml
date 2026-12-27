@@ -125,9 +125,9 @@
                             </ControlTemplate>
 
                             <!-- Nazwa progu i czas nad segmentem; ukończony segment (czas gry ≥ próg) w kolorze akcentu.
-                                 Tag = próg w sekundach. -->
+                                 Tag = próg w sekundach. Rozmiar jak wartości w parametrach gry po prawej (TkFont18). -->
                             <Style x:Key="SegmentLabel" TargetType="TextBlock" BasedOn="{StaticResource TkCardText}">
-                                <Setter Property="FontSize" Value="{DynamicResource TkFont16}" />
+                                <Setter Property="FontSize" Value="{DynamicResource TkFont18}" />
                                 <Style.Triggers>
                                     <DataTrigger Value="True">
                                         <DataTrigger.Binding>
@@ -206,29 +206,38 @@
                                     </EventTrigger>
                                 </Style.Triggers>
                             </Style>
-                            <!-- Wiersz listy danych w górnej tafli: „etykieta  wartość” (16 przygaszona / 18), kreska 2 u dołu,
-                                 obie kolumny ucinane wielokropkiem. Pusta wartość chowa cały wiersz.
-                                 Margines 14 po bokach: odstęp między kolumnami siatki danych (siatka ma -14). -->
+                            <!-- Wiersz listy danych w górnej tafli: „etykieta  wartość” (16 przygaszona / 18; przy widocznym
+                                 Feelings! ściśnięte do 15 / 16 z mniejszym paddingiem), kreska 2 u dołu, obie kolumny ucinane
+                                 wielokropkiem. Pusta wartość chowa cały wiersz. Margines 14 po bokach: odstęp między kolumnami
+                                 siatki danych (siatka ma -14). -->
                             <Style x:Key="DataRow" TargetType="ContentControl">
                                 <Setter Property="Focusable" Value="False" />
                                 <Setter Property="Margin" Value="14,0,14,0" />
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="ContentControl">
-                                            <Border BorderThickness="0,0,0,2" BorderBrush="{DynamicResource TkLineBrush}" Padding="0,7,0,7">
+                                            <Border x:Name="RowBorder" BorderThickness="0,0,0,2" BorderBrush="{DynamicResource TkLineBrush}" Padding="0,7,0,7">
                                                 <Grid>
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="0.46*" />
                                                         <ColumnDefinition Width="0.54*" />
                                                     </Grid.ColumnDefinitions>
-                                                    <TextBlock Style="{StaticResource TkCardTextMuted}" FontSize="{DynamicResource TkFont16}" VerticalAlignment="Center"
+                                                    <TextBlock x:Name="RowLabel" Style="{StaticResource TkCardTextMuted}" FontSize="{DynamicResource TkFont16}" VerticalAlignment="Center"
                                                                Margin="0,0,10,0" TextTrimming="CharacterEllipsis"
                                                                Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" />
-                                                    <TextBlock Grid.Column="1" Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont18}" VerticalAlignment="Center"
+                                                    <TextBlock x:Name="RowValue" Grid.Column="1" Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont18}" VerticalAlignment="Center"
                                                                TextTrimming="CharacterEllipsis"
                                                                Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" />
                                                 </Grid>
                                             </Border>
+                                            <ControlTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=UniformGrid}}" Value="Yes">
+                                                    <Setter TargetName="RowBorder" Property="Padding" Value="0,2,0,3" />
+                                                    <Setter TargetName="RowBorder" Property="Height" Value="35" />
+                                                    <Setter TargetName="RowLabel" Property="FontSize" Value="{DynamicResource TkFont15}" />
+                                                    <Setter TargetName="RowValue" Property="FontSize" Value="{DynamicResource TkFont16}" />
+                                                </DataTrigger>
+                                            </ControlTemplate.Triggers>
                                         </ControlTemplate>
                                     </Setter.Value>
                                 </Setter>
@@ -246,13 +255,12 @@
                                 <Setter Property="TextTrimming" Value="CharacterEllipsis" />
                                 <Setter Property="VerticalAlignment" Value="Center" />
                             </Style>
-                            <!-- Blok w górnej tafli (HLTB, dane): ciemniejsze tło, ramka, promień 22 -->
+                            <!-- Sekcja bezpośrednio w tafli szkła (bez wewnętrznego tła i ramki „okienko w okienku”,
+                                 jak na ekranie głównym i w Glassnite Desktop). Sąsiednie sekcje oddziela pionowa linia. -->
                             <Style x:Key="TopBlock" TargetType="Border">
-                                <Setter Property="Padding" Value="24,18,24,20" />
-                                <Setter Property="CornerRadius" Value="22" />
-                                <Setter Property="BorderThickness" Value="2" />
-                                <Setter Property="Background" Value="{StaticResource TkBlack30Brush}" />
-                                <Setter Property="BorderBrush" Value="{DynamicResource TkLineBrush}" />
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="BorderThickness" Value="0" />
+                                <Setter Property="Background" Value="Transparent" />
                             </Style>
                         </Grid.Resources>
 
@@ -412,7 +420,8 @@
 
                             <!-- ===== Górna tafla =====
                                  Wiersz 0: miejsce na status (bateria, zegar) rysowany przez ekran główny.
-                                 Wiersz 1: dwa bloki obok siebie, układ zależny od dodatków i danych gry, bez presetów
+                                 Wiersz 1: opcjonalny pasek Feelings! w ramce (znika bez wtyczki lub bez oceny gry).
+                                 Wiersz 2: dwa bloki obok siebie, układ zależny od dodatków i danych gry, bez presetów
                                  (decyzja Adriana 03.12.2026):
                                    HLTB i osiągnięcia  → HLTB | osiągnięcia;
                                    tylko HLTB          → HLTB | dane gry;
@@ -420,17 +429,150 @@
                                    żadnego             → dane gry na całą szerokość w dwóch kolumnach (więcej pól, bez pustych miejsc).
                                  HLTB „jest”, gdy dodatek ma dane dla gry i HLTB w szczegółach jest włączone w opcjach; osiągnięcia,
                                  gdy Playnite Achievements ma osiągnięcia gry. -->
-                            <Grid Grid.Row="0" Margin="48,32,48,26">
+                            <Grid Grid.Row="0">
+                                <Grid.Style>
+                                    <Style TargetType="Grid">
+                                        <Setter Property="Margin" Value="44,32,44,30" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                <Setter Property="Margin" Value="44,32,44,24" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="60" />
+                                <RowDefinition>
+                                    <RowDefinition.Style>
+                                        <Style TargetType="RowDefinition">
+                                            <Setter Property="Height" Value="60" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                    <Setter Property="Height" Value="52" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </RowDefinition.Style>
+                                </RowDefinition>
                                 <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <Grid Grid.Row="1" Margin="0,8,0,0">
+
+                            <!-- Sonda integracji z wtyczką Feelings! (bezpieczna bez wtyczki: FallbackValue=False) -->
+                            <FrameworkElement x:Name="DetailsHasFeelings" Visibility="Collapsed">
+                                <FrameworkElement.Style>
+                                    <Style TargetType="FrameworkElement">
+                                        <Setter Property="Tag" Value="No" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{PluginSettings Plugin=Feelings, Path=HasRating, FallbackValue=False}" Value="True">
+                                                <Setter Property="Tag" Value="Yes" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </FrameworkElement.Style>
+                            </FrameworkElement>
+
+                            <!-- Pasek Feelings! na dole górnej tafli, pod HLTB i szczegółami gry (bez ramki, oddzielony od góry
+                                 poziomym separatorem 1 px jak TopDivider). Bez wtyczki lub bez oceny całkowicie zwinięty (0 px). -->
+                            <Border x:Name="DetailsFeelingsCard" Grid.Row="2" Margin="0,10,0,0"
+                                    BorderThickness="0,1,0,0" BorderBrush="{DynamicResource TkLineBrush}"
+                                    Background="Transparent" Padding="0,10,0,0" SnapsToDevicePixels="True" ClipToBounds="True">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <DockPanel LastChildFill="True">
+                                    <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center" MaxWidth="195">
+                                        <TextBlock Text="{DynamicResource LOCFeelingsTitle}" Style="{StaticResource TkCardTextMuted}"
+                                                   FontSize="{DynamicResource TkFont14}" Opacity="0.72"
+                                                   Margin="0,0,0,1" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{PluginSettings Plugin=Feelings, Path=Archetype, Mode=OneWay, FallbackValue=''}"
+                                                   Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont18}" FontWeight="SemiBold"
+                                                   TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                    <Border DockPanel.Dock="Left" Width="1" Margin="18,2,20,2"
+                                            Background="{DynamicResource TkLineBrush}" SnapsToDevicePixels="True" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock x:Name="DetailsFeelingsVerdictText"
+                                                   Tag="{PluginSettings Plugin=Feelings, Path=Verdict, Mode=OneWay, FallbackValue='', TargetNullValue=''}"
+                                                   Text="{Binding Tag, RelativeSource={RelativeSource Self}, StringFormat='„{0}”'}"
+                                                   FontSize="{DynamicResource TkFont17}" FontStyle="Italic"
+                                                   TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="92">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource TkCardText}">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                    <Style.Triggers>
+                                                        <Trigger Property="Tag" Value="">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </Trigger>
+                                                        <Trigger Property="Tag" Value="{x:Null}">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                        <TextBlock x:Name="DetailsFeelingsSessionText"
+                                                   Tag="{PluginSettings Plugin=Feelings, Path=SessionNote, Mode=OneWay, FallbackValue='', TargetNullValue=''}"
+                                                   Text="{Binding Tag, RelativeSource={RelativeSource Self}, StringFormat='— {0}'}"
+                                                   FontSize="{DynamicResource TkFont15}" Opacity="0.88"
+                                                   TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="48" Margin="0,3,0,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource TkCardTextMuted}">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                    <Style.Triggers>
+                                                        <Trigger Property="Tag" Value="">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </Trigger>
+                                                        <Trigger Property="Tag" Value="{x:Null}">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+
+                            <Grid Grid.Row="1">
+                                <Grid.Style>
+                                    <Style TargetType="Grid">
+                                        <Setter Property="Margin" Value="0,8,0,0" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                <Setter Property="Margin" Value="0,4,0,0" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="20" />
+                                    <ColumnDefinition Width="48" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
+
+                                <!-- Pionowy separator między dwiema sekcjami w górnej tafli (jak w Glassnite Desktop);
+                                     znika, gdy lista danych zajmuje całą szerokość. -->
+                                <Border x:Name="TopDivider" Grid.Column="1" Width="1" HorizontalAlignment="Center"
+                                        Background="{DynamicResource TkLineBrush}" IsHitTestVisible="False" Focusable="False"
+                                        SnapsToDevicePixels="True">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Path=(Grid.ColumnSpan), ElementName=DataBlock}" Value="3">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                </Border>
 
                                 <!-- Lewy blok: HowLongToBeat (bez danych, bez dodatku albo wyłączony w opcjach znika) -->
                                 <Grid x:Name="HltbHost" Grid.Column="0">
@@ -445,24 +587,83 @@
                                             </Style.Triggers>
                                         </Style>
                                     </Border.Style>
-                                    <StackPanel>
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition>
+                                                <RowDefinition.Style>
+                                                    <Style TargetType="RowDefinition">
+                                                        <Setter Property="Height" Value="*" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                <Setter Property="Height" Value="Auto" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </RowDefinition.Style>
+                                            </RowDefinition>
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
                                         <!-- Progi z dodatku (sekundy), podane dalej przez ElementName -->
                                         <TextBlock x:Name="HltbMain" Visibility="Collapsed" Tag="{PluginSettings Plugin=HowLongToBeat, Path=MainStory}" />
                                         <TextBlock x:Name="HltbExtra" Visibility="Collapsed" Tag="{PluginSettings Plugin=HowLongToBeat, Path=MainExtra}" />
                                         <TextBlock x:Name="HltbComplete" Visibility="Collapsed" Tag="{PluginSettings Plugin=HowLongToBeat, Path=Completionist}" />
 
-                                        <!-- Nagłówek: „Czas przejścia” + etykieta źródła -->
-                                        <DockPanel LastChildFill="True">
+                                        <!-- Nagłówek: „Czas przejścia” + etykieta źródła (wyrównany górą z pierwszym wierszem parametrów;
+                                             przy widocznym Feelings! ukrywany, żeby zwolnić miejsce na pełny cytat w TextLarge) -->
+                                        <DockPanel Grid.Row="0" LastChildFill="True">
+                                            <DockPanel.Style>
+                                                <Style TargetType="DockPanel">
+                                                    <Setter Property="Margin" Value="0,2,0,0" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </DockPanel.Style>
                                             <Border DockPanel.Dock="Right" CornerRadius="11" BorderThickness="2" BorderBrush="{DynamicResource TkLineBrush}"
                                                     Padding="8,1,8,1" VerticalAlignment="Center" Margin="10,0,0,0">
-                                                <TextBlock Text="HLTB" Style="{StaticResource TkCardTextMuted}" FontSize="{DynamicResource TkFont14}" />
+                                                <TextBlock Text="HLTB">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TkCardTextMuted}">
+                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont15}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                    <Setter Property="FontSize" Value="{DynamicResource TkFont14}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                             </Border>
-                                            <TextBlock Text="{DynamicResource LOCGlassniteTimeToBeat}" Style="{StaticResource TkHeaderText}"
-                                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{DynamicResource LOCGlassniteTimeToBeat}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock" BasedOn="{StaticResource TkHeaderText}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                <Setter Property="FontSize" Value="{DynamicResource TkFont20}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
                                         </DockPanel>
 
-                                        <!-- Dwie liczby: czas gry | procent drogi do 100% -->
-                                        <Grid Margin="0,10,0,0">
+                                        <!-- Dwie liczby: czas gry | procent drogi do 100% (bez Feelings! wyśrodkowane pionowo; z Feelings! zwarcie pod nagłówkiem, jak w Osiągnięciach) -->
+                                        <Grid Grid.Row="1">
+                                            <Grid.Style>
+                                                <Style TargetType="Grid">
+                                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                                    <Setter Property="Margin" Value="0,6,0,6" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                            <Setter Property="VerticalAlignment" Value="Top" />
+                                                            <Setter Property="Margin" Value="0,0,0,8" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Grid.Style>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
@@ -470,16 +671,45 @@
                                             <StackPanel VerticalAlignment="Bottom">
                                                 <!-- Viewbox tylko zmniejsza: w wąskim bloku (16:10) liczba mieści się w całości -->
                                                 <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left">
-                                                    <TextBlock Style="{StaticResource TkPlaytimeText}" Tag="{Binding Playtime, Mode=OneWay}"
-                                                               FontSize="{DynamicResource TkFont34}" FontWeight="Light" TextTrimming="None" />
+                                                    <TextBlock Tag="{Binding Playtime, Mode=OneWay}" FontWeight="Light" TextTrimming="None">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource TkPlaytimeText}">
+                                                                <Setter Property="FontSize" Value="{DynamicResource TkFont36}" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                        <Setter Property="FontSize" Value="{DynamicResource TkFont28}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
                                                 </Viewbox>
-                                                <TextBlock Text="{DynamicResource LOCGlassniteYourPlaytime}" Style="{StaticResource TkCardText}"
-                                                           FontSize="{DynamicResource TkFont15}" Opacity="0.7" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{DynamicResource LOCGlassniteYourPlaytime}" Opacity="0.7" TextTrimming="CharacterEllipsis">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TkCardText}">
+                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont16}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                    <Setter Property="FontSize" Value="{DynamicResource TkFont14}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                             </StackPanel>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Margin="16,0,0,0"
                                                         Style="{StaticResource HltbThreshold}" Tag="{Binding Tag, ElementName=HltbComplete}">
-                                                <TextBlock Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont34}" FontWeight="Light"
-                                                           Foreground="{DynamicResource TkAccentBrush}" HorizontalAlignment="Right">
+                                                <TextBlock FontWeight="Light" Foreground="{DynamicResource TkAccentBrush}" HorizontalAlignment="Right">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TkCardText}">
+                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont36}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                    <Setter Property="FontSize" Value="{DynamicResource TkFont28}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
                                                     <TextBlock.Text>
                                                         <MultiBinding Mode="OneWay" Converter="{StaticResource MathConverter}" FallbackValue=""
                                                                       ConverterParameter="y &gt; 0 ? Format(z, Round(Min(100, x / y * 100))) : Format(z, 0)">
@@ -490,73 +720,187 @@
                                                         </MultiBinding>
                                                     </TextBlock.Text>
                                                 </TextBlock>
-                                                <TextBlock Style="{StaticResource TkCardTextMuted}" FontSize="{DynamicResource TkFont15}" HorizontalAlignment="Right">
+                                                <TextBlock HorizontalAlignment="Right">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TkCardTextMuted}">
+                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont16}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                    <Setter Property="FontSize" Value="{DynamicResource TkFont14}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
                                                     <Run Text="{DynamicResource LOCGlassniteWayTo100}" />
                                                 </TextBlock>
                                             </StackPanel>
                                         </Grid>
 
                                         <!-- Trzy paski jeden nad drugim: Fabuła / + Dodatki / 100%. Nazwa z lewej, czas progu z prawej.
-                                             Każdy liczy się osobno: czas gry / czas progu (od zera). -->
-                                        <StackPanel Margin="0,3,0,0">
-                                            <StackPanel Margin="0,11,0,0" Style="{StaticResource HltbThreshold}" Tag="{Binding Tag, ElementName=HltbMain}">
+                                             Każdy liczy się osobno: czas gry / czas progu (od zera). Czcionka jak w parametrach gry (TkFont18; przy Feelings! TkFont16). -->
+                                        <StackPanel Grid.Row="2" Margin="0,0,0,2">
+                                            <StackPanel Style="{StaticResource HltbThreshold}" Tag="{Binding Tag, ElementName=HltbMain}">
                                             <DockPanel LastChildFill="True">
                                                 <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" Tag="{Binding Tag, ElementName=HltbMain, Mode=OneWay}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock" BasedOn="{StaticResource TkPlaytimeText}">
-                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont15}" />
+                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont18}" />
                                                             <Setter Property="Foreground" Value="{DynamicResource TkTextMutedBrush}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                    <Setter Property="FontSize" Value="{DynamicResource TkFont16}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
                                                         </Style>
                                                     </TextBlock.Style>
                                                 </TextBlock>
-                                                <TextBlock Style="{StaticResource SegmentLabel}" FontWeight="Light" TextTrimming="CharacterEllipsis"
-                                                           Tag="{Binding Tag, ElementName=HltbMain}" Text="{DynamicResource LOCGlassniteHltbMain}" />
+                                                <TextBlock TextTrimming="CharacterEllipsis"
+                                                           Tag="{Binding Tag, ElementName=HltbMain}" Text="{DynamicResource LOCGlassniteHltbMain}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource SegmentLabel}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                    <Setter Property="FontSize" Value="{DynamicResource TkFont16}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                             </DockPanel>
-                                            <ProgressBar Template="{StaticResource SegmentTemplate0}" Height="10" Margin="0,5,0,0" Focusable="False"
+                                            <ProgressBar Template="{StaticResource SegmentTemplate0}" Focusable="False"
                                                          Minimum="0"
                                                          Maximum="{Binding Tag, ElementName=HltbMain, Mode=OneWay, Converter={StaticResource MathConverter}, ConverterParameter='Max(x, 1)', FallbackValue={StaticResource TkOneDouble}, TargetNullValue={StaticResource TkOneDouble}}"
-                                                         Value="{Binding Playtime, Mode=OneWay, Converter={StaticResource MathConverter}, ConverterParameter='x', FallbackValue={StaticResource TkZeroDouble}, TargetNullValue={StaticResource TkZeroDouble}}" />
+                                                         Value="{Binding Playtime, Mode=OneWay, Converter={StaticResource MathConverter}, ConverterParameter='x', FallbackValue={StaticResource TkZeroDouble}, TargetNullValue={StaticResource TkZeroDouble}}">
+                                                <ProgressBar.Style>
+                                                    <Style TargetType="ProgressBar">
+                                                        <Setter Property="Height" Value="10" />
+                                                        <Setter Property="Margin" Value="0,6,0,0" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                <Setter Property="Height" Value="8" />
+                                                                <Setter Property="Margin" Value="0,4,0,0" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ProgressBar.Style>
+                                            </ProgressBar>
                                             </StackPanel>
 
-                                            <StackPanel Margin="0,11,0,0" Style="{StaticResource HltbThreshold}" Tag="{Binding Tag, ElementName=HltbExtra}">
+                                            <StackPanel Tag="{Binding Tag, ElementName=HltbExtra}">
+                                                <StackPanel.Style>
+                                                    <Style TargetType="StackPanel" BasedOn="{StaticResource HltbThreshold}">
+                                                        <Setter Property="Margin" Value="0,14,0,0" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                <Setter Property="Margin" Value="0,6,0,0" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </StackPanel.Style>
                                             <DockPanel LastChildFill="True">
                                                 <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" Tag="{Binding Tag, ElementName=HltbExtra, Mode=OneWay}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock" BasedOn="{StaticResource TkPlaytimeText}">
-                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont15}" />
+                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont18}" />
                                                             <Setter Property="Foreground" Value="{DynamicResource TkTextMutedBrush}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                    <Setter Property="FontSize" Value="{DynamicResource TkFont16}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
                                                         </Style>
                                                     </TextBlock.Style>
                                                 </TextBlock>
-                                                <TextBlock Style="{StaticResource SegmentLabel}" FontWeight="Light" TextTrimming="CharacterEllipsis"
-                                                           Tag="{Binding Tag, ElementName=HltbExtra}" Text="{DynamicResource LOCGlassniteHltbExtraShort}" />
+                                                <TextBlock TextTrimming="CharacterEllipsis"
+                                                           Tag="{Binding Tag, ElementName=HltbExtra}" Text="{DynamicResource LOCGlassniteHltbExtraShort}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource SegmentLabel}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                    <Setter Property="FontSize" Value="{DynamicResource TkFont16}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                             </DockPanel>
-                                            <ProgressBar Template="{StaticResource SegmentTemplate1}" Height="10" Margin="0,5,0,0" Focusable="False"
+                                            <ProgressBar Template="{StaticResource SegmentTemplate1}" Focusable="False"
                                                          Minimum="0"
                                                          Maximum="{Binding Tag, ElementName=HltbExtra, Mode=OneWay, Converter={StaticResource MathConverter}, ConverterParameter='Max(x, 1)', FallbackValue={StaticResource TkOneDouble}, TargetNullValue={StaticResource TkOneDouble}}"
-                                                         Value="{Binding Playtime, Mode=OneWay, Converter={StaticResource MathConverter}, ConverterParameter='x', FallbackValue={StaticResource TkZeroDouble}, TargetNullValue={StaticResource TkZeroDouble}}" />
+                                                         Value="{Binding Playtime, Mode=OneWay, Converter={StaticResource MathConverter}, ConverterParameter='x', FallbackValue={StaticResource TkZeroDouble}, TargetNullValue={StaticResource TkZeroDouble}}">
+                                                <ProgressBar.Style>
+                                                    <Style TargetType="ProgressBar">
+                                                        <Setter Property="Height" Value="10" />
+                                                        <Setter Property="Margin" Value="0,6,0,0" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                <Setter Property="Height" Value="8" />
+                                                                <Setter Property="Margin" Value="0,4,0,0" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ProgressBar.Style>
+                                            </ProgressBar>
                                             </StackPanel>
 
-                                            <StackPanel Margin="0,11,0,0" Style="{StaticResource HltbThreshold}" Tag="{Binding Tag, ElementName=HltbComplete}">
+                                            <StackPanel Tag="{Binding Tag, ElementName=HltbComplete}">
+                                                <StackPanel.Style>
+                                                    <Style TargetType="StackPanel" BasedOn="{StaticResource HltbThreshold}">
+                                                        <Setter Property="Margin" Value="0,14,0,0" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                <Setter Property="Margin" Value="0,6,0,0" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </StackPanel.Style>
                                             <DockPanel LastChildFill="True">
                                                 <TextBlock DockPanel.Dock="Right" Margin="8,0,0,0" Tag="{Binding Tag, ElementName=HltbComplete, Mode=OneWay}">
                                                     <TextBlock.Style>
                                                         <Style TargetType="TextBlock" BasedOn="{StaticResource TkPlaytimeText}">
-                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont15}" />
+                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont18}" />
                                                             <Setter Property="Foreground" Value="{DynamicResource TkTextMutedBrush}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                    <Setter Property="FontSize" Value="{DynamicResource TkFont16}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
                                                         </Style>
                                                     </TextBlock.Style>
                                                 </TextBlock>
-                                                <TextBlock Style="{StaticResource SegmentLabel}" FontWeight="Light" TextTrimming="CharacterEllipsis"
-                                                           Tag="{Binding Tag, ElementName=HltbComplete}" Text="{DynamicResource LOCGlassniteHltbComplete}" />
+                                                <TextBlock TextTrimming="CharacterEllipsis"
+                                                           Tag="{Binding Tag, ElementName=HltbComplete}" Text="{DynamicResource LOCGlassniteHltbComplete}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource SegmentLabel}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                    <Setter Property="FontSize" Value="{DynamicResource TkFont16}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                             </DockPanel>
-                                            <ProgressBar Template="{StaticResource SegmentTemplate2}" Height="10" Margin="0,5,0,0" Focusable="False"
+                                            <ProgressBar Template="{StaticResource SegmentTemplate2}" Focusable="False"
                                                          Minimum="0"
                                                          Maximum="{Binding Tag, ElementName=HltbComplete, Mode=OneWay, Converter={StaticResource MathConverter}, ConverterParameter='Max(x, 1)', FallbackValue={StaticResource TkOneDouble}, TargetNullValue={StaticResource TkOneDouble}}"
-                                                         Value="{Binding Playtime, Mode=OneWay, Converter={StaticResource MathConverter}, ConverterParameter='x', FallbackValue={StaticResource TkZeroDouble}, TargetNullValue={StaticResource TkZeroDouble}}" />
+                                                         Value="{Binding Playtime, Mode=OneWay, Converter={StaticResource MathConverter}, ConverterParameter='x', FallbackValue={StaticResource TkZeroDouble}, TargetNullValue={StaticResource TkZeroDouble}}">
+                                                <ProgressBar.Style>
+                                                    <Style TargetType="ProgressBar">
+                                                        <Setter Property="Height" Value="10" />
+                                                        <Setter Property="Margin" Value="0,6,0,0" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                <Setter Property="Height" Value="8" />
+                                                                <Setter Property="Margin" Value="0,4,0,0" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ProgressBar.Style>
+                                            </ProgressBar>
                                             </StackPanel>
                                         </StackPanel>
-                                    </StackPanel>
+                                    </Grid>
                                 </Border>
                                 </Grid>
 
@@ -565,11 +909,15 @@
                                      blok zajmuje całą szerokość i układa pola w dwóch kolumnach (UniformGrid pomija zwinięte wiersze),
                                      więc widać ok. 14 pól zamiast rozciągniętej listy. Odstęp między kolumnami 28: wiersze mają margines
                                      14 po bokach, siatka -14. Czas gry tylko bez HLTB (inaczej jest w bloku HLTB). -->
-                                <Border x:Name="DataBlock" Padding="24,8,24,10" ClipToBounds="True">
+                                <Border x:Name="DataBlock" ClipToBounds="True">
                                     <Border.Style>
                                         <Style TargetType="Border" BasedOn="{StaticResource TopBlock}">
                                             <Setter Property="Grid.Column" Value="2" />
                                             <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                    <Setter Property="VerticalAlignment" Value="Top" />
+                                                    <Setter Property="MaxHeight" Value="175" />
+                                                </DataTrigger>
                                                 <DataTrigger Binding="{Binding IsVisible, ElementName=HltbBlock}" Value="False">
                                                     <Setter Property="Grid.Column" Value="0" />
                                                 </DataTrigger>
@@ -591,9 +939,9 @@
                                         </Style>
                                     </Border.Style>
                                     <!-- StackPanel: nieograniczona wysokość dla siatki (UniformGrid dzieliłby wysokość bloku na wszystkie
-                                         wiersze i je ściskał); nadmiar ucina blok -->
+                                         wiersze i je ściskał); nadmiar ucina blok. Tag przekazuje stan Feelings! do ControlTemplate wiersza DataRow. -->
                                     <StackPanel>
-                                    <UniformGrid VerticalAlignment="Top" Margin="-14,0,-14,0">
+                                    <UniformGrid VerticalAlignment="Top" Margin="-14,0,-14,0" Tag="{Binding Tag, ElementName=DetailsHasFeelings}">
                                         <UniformGrid.Style>
                                             <Style TargetType="UniformGrid">
                                                 <Setter Property="Columns" Value="1" />
@@ -645,6 +993,9 @@
                                                             <Setter Property="Visibility" Value="Collapsed" />
                                                         </DataTrigger>
                                                         <DataTrigger Binding="{Binding InstallSize, Mode=OneWay}" Value="0">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
                                                             <Setter Property="Visibility" Value="Collapsed" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
@@ -719,18 +1070,47 @@
                                         <FrameworkElement x:Name="AchUnlockedCount" Visibility="Collapsed" Tag="{PluginSettings Plugin=PlayniteAchievements, Path=UnlockedCount}" />
                                         <FrameworkElement x:Name="AchTotalCount" Visibility="Collapsed" Tag="{PluginSettings Plugin=PlayniteAchievements, Path=AchievementCount}" />
                                         <!-- Nagłówek -->
-                                        <TextBlock Text="{DynamicResource LOCGlassniteAchievements}" Style="{StaticResource TkHeaderText}"
-                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{DynamicResource LOCGlassniteAchievements}" TextTrimming="CharacterEllipsis">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource TkHeaderText}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont20}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
 
                                         <!-- Odblokowane / wszystkie | procent -->
-                                        <Grid Margin="0,10,0,0">
+                                        <Grid>
+                                            <Grid.Style>
+                                                <Style TargetType="Grid">
+                                                    <Setter Property="Margin" Value="0,10,0,0" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                            <Setter Property="Margin" Value="0,4,0,0" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Grid.Style>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <StackPanel VerticalAlignment="Bottom">
                                                 <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left">
-                                                    <TextBlock Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont34}" FontWeight="Light">
+                                                    <TextBlock FontWeight="Light">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource TkCardText}">
+                                                                <Setter Property="FontSize" Value="{DynamicResource TkFont34}" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                        <Setter Property="FontSize" Value="{DynamicResource TkFont26}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
                                                         <TextBlock.Text>
                                                             <MultiBinding StringFormat="{}{0} / {1}" FallbackValue="">
                                                                 <Binding Path="Tag" ElementName="AchUnlockedCount" />
@@ -739,35 +1119,92 @@
                                                         </TextBlock.Text>
                                                     </TextBlock>
                                                 </Viewbox>
-                                                <TextBlock Text="{DynamicResource LOCGlassniteAchUnlocked}" Style="{StaticResource TkCardText}"
-                                                           FontSize="{DynamicResource TkFont15}" Opacity="0.7" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{DynamicResource LOCGlassniteAchUnlocked}" Opacity="0.7" TextTrimming="CharacterEllipsis">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TkCardText}">
+                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont15}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                    <Setter Property="FontSize" Value="{DynamicResource TkFont14}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                             </StackPanel>
                                             <StackPanel Grid.Column="1" VerticalAlignment="Bottom" Margin="16,0,0,0">
-                                                <TextBlock Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont34}" FontWeight="Light"
-                                                           Foreground="{DynamicResource TkAccentBrush}" HorizontalAlignment="Right"
-                                                           Text="{PluginSettings Plugin=PlayniteAchievements, Path=ProgressPercentage, StringFormat={}{0:0}%}" />
-                                                <TextBlock Text="{DynamicResource LOCGlassniteAchCompleted}" Style="{StaticResource TkCardTextMuted}"
-                                                           FontSize="{DynamicResource TkFont15}" HorizontalAlignment="Right" />
+                                                <TextBlock FontWeight="Light" Foreground="{DynamicResource TkAccentBrush}" HorizontalAlignment="Right"
+                                                           Text="{PluginSettings Plugin=PlayniteAchievements, Path=ProgressPercentage, StringFormat={}{0:0}%}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TkCardText}">
+                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont34}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                    <Setter Property="FontSize" Value="{DynamicResource TkFont26}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                                <TextBlock Text="{DynamicResource LOCGlassniteAchCompleted}" HorizontalAlignment="Right">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TkCardTextMuted}">
+                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont15}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                    <Setter Property="FontSize" Value="{DynamicResource TkFont14}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                             </StackPanel>
                                         </Grid>
 
-                                        <ProgressBar Style="{StaticResource TkThinBar}" Margin="0,12,0,0" Minimum="0" Maximum="100" Focusable="False"
-                                                     Value="{PluginSettings Plugin=PlayniteAchievements, Path=ProgressPercentage, FallbackValue=0}" />
+                                        <ProgressBar Minimum="0" Maximum="100" Focusable="False"
+                                                     Value="{PluginSettings Plugin=PlayniteAchievements, Path=ProgressPercentage, FallbackValue=0}">
+                                            <ProgressBar.Style>
+                                                <Style TargetType="ProgressBar" BasedOn="{StaticResource TkThinBar}">
+                                                    <Setter Property="Margin" Value="0,12,0,0" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                            <Setter Property="Margin" Value="0,5,0,0" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </ProgressBar.Style>
+                                        </ProgressBar>
 
                                         <!-- Ostatnio odblokowane: ikona, nazwa, data (brak: tekst „nie odblokowano”) -->
-                                        <DockPanel Margin="0,16,0,0" LastChildFill="True"
+                                        <DockPanel LastChildFill="True"
                                                    DataContext="{PluginSettings Plugin=PlayniteAchievements, Path=LatestAchievementData}">
                                             <DockPanel.Style>
                                                 <Style TargetType="DockPanel">
+                                                    <Setter Property="Margin" Value="0,16,0,0" />
                                                     <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                            <Setter Property="Margin" Value="0,7,0,0" />
+                                                        </DataTrigger>
                                                         <DataTrigger Binding="{Binding}" Value="{x:Null}">
                                                             <Setter Property="Visibility" Value="Collapsed" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
                                             </DockPanel.Style>
-                                            <Border DockPanel.Dock="Left" Width="48" Height="48" CornerRadius="10" Margin="0,0,14,0"
+                                            <Border DockPanel.Dock="Left" CornerRadius="10" Margin="0,0,14,0"
                                                     Background="{DynamicResource TkFallbackRadialBrush}" Opacity="{DynamicResource TkMediaOpacity}">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Width" Value="48" />
+                                                        <Setter Property="Height" Value="48" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                <Setter Property="Width" Value="34" />
+                                                                <Setter Property="Height" Value="34" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
                                                 <Border CornerRadius="10">
                                                     <Border.Background>
                                                         <ImageBrush ImageSource="{Binding Icon, IsAsync=True}" Stretch="UniformToFill" />
@@ -778,8 +1215,18 @@
                                                 <TextBlock Style="{StaticResource TkCardTextMuted}" FontSize="{DynamicResource TkFont14}" TextTrimming="CharacterEllipsis">
                                                     <Run Text="{DynamicResource LOCGlassniteAchLatest}" /><Run Text=" · " /><Run Text="{Binding DateUnlocked, Mode=OneWay, StringFormat=d}" />
                                                 </TextBlock>
-                                                <TextBlock Text="{Binding DisplayName}" Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont18}"
-                                                           TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource TkCardText}">
+                                                            <Setter Property="FontSize" Value="{DynamicResource TkFont18}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                                    <Setter Property="FontSize" Value="{DynamicResource TkFont16}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
                                             </StackPanel>
                                         </DockPanel>
                                         <TextBlock Text="{DynamicResource LOCGlassniteAchNoneYet}" Margin="0,18,0,0" FontSize="{DynamicResource TkFont16}" TextTrimming="CharacterEllipsis">
@@ -795,17 +1242,45 @@
                                             </TextBlock.Style>
                                         </TextBlock>
 
-                                        <!-- Rząd ikon od najnowszych: odblokowane z kryciem TkMediaOpacity (0,5), zablokowane TkMediaLockedOpacity (0,2); nadmiar ucina blok -->
-                                        <ItemsControl Margin="0,16,0,0" Height="40" ClipToBounds="True" Focusable="False"
+                                        <!-- Rząd ikon od najnowszych (wirtualizowany poziomo, więc przy setkach osiągnięć realizuje tylko widoczne):
+                                             odblokowane z kryciem TkMediaOpacity (0,5), zablokowane TkMediaLockedOpacity (0,2); nadmiar ucina blok -->
+                                        <ItemsControl ClipToBounds="True" Focusable="False" IsHitTestVisible="False"
+                                                      ScrollViewer.CanContentScroll="True"
+                                                      VirtualizingStackPanel.IsVirtualizing="True"
+                                                      VirtualizingStackPanel.VirtualizationMode="Recycling"
                                                       ItemsSource="{PluginSettings Plugin=PlayniteAchievements, Path=AchievementsNewestFirst}">
+                                            <ItemsControl.Style>
+                                                <Style TargetType="ItemsControl">
+                                                    <Setter Property="Margin" Value="0,16,0,0" />
+                                                    <Setter Property="Height" Value="40" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Tag, ElementName=DetailsHasFeelings}" Value="Yes">
+                                                            <Setter Property="Margin" Value="0,7,0,0" />
+                                                            <Setter Property="Height" Value="30" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </ItemsControl.Style>
+                                            <ItemsControl.Template>
+                                                <ControlTemplate TargetType="ItemsControl">
+                                                    <ScrollViewer Focusable="False" Padding="0"
+                                                                  HorizontalScrollBarVisibility="Hidden"
+                                                                  VerticalScrollBarVisibility="Disabled">
+                                                        <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                                    </ScrollViewer>
+                                                </ControlTemplate>
+                                            </ItemsControl.Template>
                                             <ItemsControl.ItemsPanel>
                                                 <ItemsPanelTemplate>
-                                                    <StackPanel Orientation="Horizontal" />
+                                                    <VirtualizingStackPanel Orientation="Horizontal" IsVirtualizing="True" VirtualizationMode="Recycling" />
                                                 </ItemsPanelTemplate>
                                             </ItemsControl.ItemsPanel>
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Border x:Name="AchIcon" Width="40" Height="40" CornerRadius="8" Margin="0,0,8,0"
+                                                    <Border x:Name="AchIcon"
+                                                            Width="{Binding Height, RelativeSource={RelativeSource AncestorType=ItemsControl}, FallbackValue=40}"
+                                                            Height="{Binding Height, RelativeSource={RelativeSource AncestorType=ItemsControl}, FallbackValue=40}"
+                                                            CornerRadius="8" Margin="0,0,8,0"
                                                             Background="{DynamicResource TkFallbackRadialBrush}" Opacity="{DynamicResource TkMediaLockedOpacity}">
                                                         <Border CornerRadius="8">
                                                             <Border.Background>
@@ -832,10 +1307,10 @@
                                    tylko opis    → opis na całą szerokość;
                                    tylko media   → media na całą szerokość (duże logo);
                                    nic           → blok opisu na całą szerokość z napisem „Brak opisu”.
-                                 Media: zrzuty ekranu z Screenshot Utilities (HerrKnarz; zrzuty daje dostawca, np. Steam), a bez nich
-                                 logo z Extra Metadata Loader (dodatek zainstalowany, logo włączone w opcjach,
-                                 plik ExtraMetadata\games\{Id}\Logo.png istnieje). -->
-                            <Grid Grid.Row="2" Margin="48,34,48,34">
+                                 Media: zrzuty ekranu z Screenshot Utilities (HerrKnarz) albo Steam Store Screenshots Viewer (darklinkpower;
+                                 pierwszeństwo SU → Steam), a bez nich logo z Extra Metadata Loader (dodatek zainstalowany,
+                                 logo włączone w opcjach, plik ExtraMetadata\games\{Id}\Logo.png istnieje). -->
+                            <Grid Grid.Row="2" Margin="44,32,44,34">
                                 <!-- Przenikanie przy rozszerzaniu / zwijaniu opisu (prośba Adriana 04.12.2026): tafla wygasa w 150 ms,
                                      w najciemniejszym momencie zmienia się układ (DescWideShown, opóźniony o 150 ms), potem rozjaśnia się w 300 ms.
                                      Warunek jak w DescWideShown; FillBehavior="Stop", bo animacja kończy na wartości bazowej 1. -->
@@ -874,9 +1349,30 @@
                                 </Grid.Style>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="20" />
+                                    <ColumnDefinition Width="48" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
+
+                                <!-- Pionowy separator między mediami a opisem w dolnej tafli (jak w Glassnite Desktop);
+                                     widoczny tylko, gdy obok siebie stoją obie sekcje. -->
+                                <Border x:Name="BottomDivider" Grid.Column="1" Width="1" HorizontalAlignment="Center"
+                                        Background="{DynamicResource TkLineBrush}" IsHitTestVisible="False" Focusable="False"
+                                        SnapsToDevicePixels="True">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                            <Style.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding Tag, ElementName=DBottomState}" Value="Both" />
+                                                        <Condition Binding="{Binding Tag, ElementName=DescWideShown}" Value="0" />
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                </Border>
 
                                 <!-- Źródła danych: zawsze w drzewie, niezależnie od tego, który blok jest widoczny. -->
                                 <TextBlock x:Name="DConfigPath" Visibility="Collapsed" Text="{Api Paths.ConfigurationPath}" />
@@ -889,9 +1385,13 @@
                                     </TextBlock.Text>
                                 </TextBlock>
 
-                                <!-- Zrzuty ekranu (Screenshot Utilities): grupy zrzutów wybranej gry z ustawień dodatku. Dodatek sam wczytuje je
-                                     przy zmianie gry (najpierw czyści listę, nowe daje po ok. 0,5 s). Grupa: pierwsza, a gdy jest pusta, druga
-                                     (np. pusta grupa własnych zrzutów przed grupą Steam). Bez dodatku źródło jest puste (null). -->
+                                <!-- Zrzuty ekranu:
+                                     1. Screenshot Utilities: grupy zrzutów wybranej gry z ustawień dodatku (wczytuje po ok. 0,5 s).
+                                        Grupa: pierwsza, a gdy jest pusta, druga (np. pusta grupa własnych zrzutów przed grupą Steam).
+                                     2. Steam Store Screenshots Viewer: ukryty host kontrolki (Visibility="Collapsed" — własne UI wtyczki
+                                        nie jest mierzone ani renderowane) z osobnym CollectionViewSource, żeby nawigacja w galerii nie
+                                        ruszała wewnętrznego SelectedScreenshot wtyczki i nie pobierała pełnych obrazów na wątku UI.
+                                     DShotsMode wybiera dostawcę: ścisłe pierwszeństwo SU → Steam (jak w Glassnite Desktop). -->
                                 <FrameworkElement x:Name="DShotsSource" Visibility="Collapsed"
                                                   Tag="{PluginSettings Plugin=ScreenshotUtilities, Path=CurrentScreenshotGroups}" />
                                 <FrameworkElement x:Name="DShotsGroup" Visibility="Collapsed">
@@ -901,6 +1401,28 @@
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding Tag[0].Screenshots.Count, ElementName=DShotsSource, FallbackValue=0}" Value="0">
                                                     <Setter Property="Tag" Value="{Binding Tag[1], ElementName=DShotsSource, FallbackValue={x:Null}}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </FrameworkElement.Style>
+                                </FrameworkElement>
+                                <ContentControl x:Name="SteamScreenshots_SteamScreenshotsViewControl" Visibility="Collapsed"
+                                                Focusable="False" IsHitTestVisible="False" />
+                                <FrameworkElement x:Name="DSteamShotsViewHost" Visibility="Collapsed">
+                                    <FrameworkElement.Tag>
+                                        <CollectionViewSource Source="{Binding Content.Screenshots, ElementName=SteamScreenshots_SteamScreenshotsViewControl}" />
+                                    </FrameworkElement.Tag>
+                                </FrameworkElement>
+                                <FrameworkElement x:Name="DShotsMode" Visibility="Collapsed">
+                                    <FrameworkElement.Style>
+                                        <Style TargetType="FrameworkElement">
+                                            <Setter Property="Tag" Value="None" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{PluginStatus Plugin=SteamScreenshots_8e77fe31-5e62-41e2-8fa2-64844cfd5b6b, Status=Installed}" Value="True">
+                                                    <Setter Property="Tag" Value="Steam" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{PluginStatus Plugin=ScreenshotUtilities_485d682f-73e9-4d54-b16f-b8dd49e88f90, Status=Installed}" Value="True">
+                                                    <Setter Property="Tag" Value="SU" />
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
@@ -946,10 +1468,17 @@
                                                 <DataTrigger Binding="{PluginStatus Plugin=ExtraMetadataLoader_705fdbca-e1fc-4004-b839-1d040b8b4429, Status=Installed}" Value="False">
                                                     <Setter Property="Tag" Value="None" />
                                                 </DataTrigger>
-                                                <!-- Dodatek zrzutów jest, zegar jeszcze biegnie, zrzutów jeszcze nie ma: czekamy -->
+                                                <!-- Dodatek zrzutów (SU albo Steam) jest, zegar jeszcze biegnie, zrzutów jeszcze nie ma: czekamy -->
                                                 <MultiDataTrigger>
                                                     <MultiDataTrigger.Conditions>
-                                                        <Condition Binding="{PluginStatus Plugin=ScreenshotUtilities_485d682f-73e9-4d54-b16f-b8dd49e88f90, Status=Installed}" Value="True" />
+                                                        <Condition Binding="{Binding Tag, ElementName=DShotsMode}" Value="SU" />
+                                                        <Condition Binding="{Binding Opacity, ElementName=DShotsTimer}" Value="0" />
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="Tag" Value="Wait" />
+                                                </MultiDataTrigger>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding Tag, ElementName=DShotsMode}" Value="Steam" />
                                                         <Condition Binding="{Binding Opacity, ElementName=DShotsTimer}" Value="0" />
                                                     </MultiDataTrigger.Conditions>
                                                     <Setter Property="Tag" Value="Wait" />
@@ -962,17 +1491,78 @@
                                         </Style>
                                     </FrameworkElement.Style>
                                 </FrameworkElement>
-                                <!-- Czy wybrana grupa ma zrzuty: Yes / No -->
+                                <!-- Czy aktywny dostawca ma zrzuty: Yes / No -->
                                 <FrameworkElement x:Name="DShotsCountProbe" Visibility="Collapsed">
                                     <FrameworkElement.Style>
                                         <Style TargetType="FrameworkElement">
                                             <Setter Property="Tag" Value="Yes" />
                                             <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Tag.Screenshots.Count, ElementName=DShotsGroup, FallbackValue=0, TargetNullValue=0}" Value="0">
+                                                <DataTrigger Binding="{Binding Tag, ElementName=DShotsMode}" Value="None">
                                                     <Setter Property="Tag" Value="No" />
                                                 </DataTrigger>
-                                                <DataTrigger Binding="{PluginStatus Plugin=ScreenshotUtilities_485d682f-73e9-4d54-b16f-b8dd49e88f90, Status=Installed}" Value="False">
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding Tag, ElementName=DShotsMode}" Value="SU" />
+                                                        <Condition Binding="{Binding Tag.Screenshots.Count, ElementName=DShotsGroup, FallbackValue=0, TargetNullValue=0}" Value="0" />
+                                                    </MultiDataTrigger.Conditions>
                                                     <Setter Property="Tag" Value="No" />
+                                                </MultiDataTrigger>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding Tag, ElementName=DShotsMode}" Value="Steam" />
+                                                        <Condition Binding="{Binding Content.Screenshots.Count, ElementName=SteamScreenshots_SteamScreenshotsViewControl, FallbackValue=0, TargetNullValue=0}" Value="0" />
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="Tag" Value="No" />
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </FrameworkElement.Style>
+                                </FrameworkElement>
+                                <!-- Zabezpieczenie zaznaczenia galerii (GF-12): wykrywa utratę SelectedIndex przy niepustej liście (np. Replace) i chroni DShotZoom przed pustym podglądem -->
+                                <FrameworkElement x:Name="DShotHasSelection" Visibility="Collapsed">
+                                    <FrameworkElement.Style>
+                                        <Style TargetType="FrameworkElement">
+                                            <Setter Property="Tag" Value="Yes" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Tag, ElementName=DShotsCountProbe}" Value="No">
+                                                    <Setter Property="Tag" Value="No" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding SelectedItem, ElementName=DShotsList}" Value="{x:Null}">
+                                                    <Setter Property="Tag" Value="No" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding SelectedIndex, ElementName=DShotsList}" Value="-1">
+                                                    <Setter Property="Tag" Value="No" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </FrameworkElement.Style>
+                                </FrameworkElement>
+                                <FrameworkElement x:Name="DShotNeedSelect" Visibility="Collapsed" Opacity="0">
+                                    <FrameworkElement.Style>
+                                        <Style TargetType="FrameworkElement">
+                                            <Setter Property="Tag" Value="Ok" />
+                                            <Style.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding Tag, ElementName=DShotsCountProbe}" Value="Yes" />
+                                                        <Condition Binding="{Binding SelectedIndex, ElementName=DShotsList}" Value="-1" />
+                                                    </MultiDataTrigger.Conditions>
+                                                    <MultiDataTrigger.EnterActions>
+                                                        <BeginStoryboard x:Name="DShotNeedSelectSb">
+                                                            <Storyboard>
+                                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity">
+                                                                    <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0" />
+                                                                    <DiscreteDoubleKeyFrame KeyTime="0:0:0.02" Value="1" />
+                                                                </DoubleAnimationUsingKeyFrames>
+                                                            </Storyboard>
+                                                        </BeginStoryboard>
+                                                    </MultiDataTrigger.EnterActions>
+                                                    <MultiDataTrigger.ExitActions>
+                                                        <StopStoryboard BeginStoryboardName="DShotNeedSelectSb" />
+                                                    </MultiDataTrigger.ExitActions>
+                                                </MultiDataTrigger>
+                                                <DataTrigger Binding="{Binding Opacity, RelativeSource={RelativeSource Self}}" Value="1">
+                                                    <Setter Property="Tag" Value="Fix" />
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>
@@ -1081,7 +1671,7 @@
 
                                 <!-- Blok mediów: z lewej obok opisu, bez opisu na całą szerokość. Przy szerokim opisie ukryty
                                      (Hidden, bez zmiany układu). -->
-                                <Border x:Name="DMediaBlock" Padding="24,18,24,20">
+                                <Border x:Name="DMediaBlock">
                                     <Border.Style>
                                         <Style TargetType="Border" BasedOn="{StaticResource TopBlock}">
                                             <Setter Property="Grid.Column" Value="0" />
@@ -1125,8 +1715,21 @@
                                                     </Style.Triggers>
                                                 </Style>
                                             </Grid.Style>
-                                            <ListBox x:Name="DShotsList" Style="{StaticResource TkScreenshotsGallery}"
-                                                     ItemsSource="{Binding Tag.Screenshots, ElementName=DShotsGroup, FallbackValue={x:Null}}">
+                                            <ListBox x:Name="DShotsList">
+                                                <ListBox.Style>
+                                                    <Style TargetType="ListBox" BasedOn="{StaticResource TkScreenshotsGallery}">
+                                                        <Setter Property="Uid" Value="{Binding Tag, ElementName=DShotsMode}" />
+                                                        <Setter Property="ItemsSource" Value="{x:Null}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Tag, ElementName=DShotsMode}" Value="SU">
+                                                                <Setter Property="ItemsSource" Value="{Binding Tag.Screenshots, ElementName=DShotsGroup, FallbackValue={x:Null}}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Tag, ElementName=DShotsMode}" Value="Steam">
+                                                                <Setter Property="ItemsSource" Value="{Binding Tag.View, ElementName=DSteamShotsViewHost, FallbackValue={x:Null}}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ListBox.Style>
                                                 <!-- A z pada: Playnite nie zamienia go na Enter (tylko strzałki), tylko wysyła własne zdarzenie pada,
                                                      które łapie GameControllerInputBinding. Polecenie Slider.IncreaseSmall na ukrytym suwaku = licznik +1. -->
                                                 <ListBox.InputBindings>
@@ -1135,6 +1738,9 @@
                                                 </ListBox.InputBindings>
                                                 <b:Interaction.Triggers>
                                                     <bc:PropertyChangedTrigger Binding="{Binding Items.Count, ElementName=DShotsList}">
+                                                        <bc:ChangePropertyAction PropertyName="SelectedIndex" Value="0" />
+                                                    </bc:PropertyChangedTrigger>
+                                                    <bc:PropertyChangedTrigger Binding="{Binding Tag, ElementName=DShotNeedSelect}">
                                                         <bc:ChangePropertyAction PropertyName="SelectedIndex" Value="0" />
                                                     </bc:PropertyChangedTrigger>
                                                     <!-- A (Enter) / kliknięcie: licznik powiększenia +1; zmiana fokusu (wejście / wyjście) go zeruje -->
@@ -1163,7 +1769,22 @@
                                                         <MultiDataTrigger>
                                                             <MultiDataTrigger.Conditions>
                                                                 <Condition Binding="{Binding Tag, ElementName=DMediaProbe}" Value="Logo" />
-                                                                <Condition Binding="{PluginStatus Plugin=ScreenshotUtilities_485d682f-73e9-4d54-b16f-b8dd49e88f90, Status=Installed}" Value="True" />
+                                                                <Condition Binding="{Binding Tag, ElementName=DShotsMode}" Value="SU" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <MultiDataTrigger.EnterActions>
+                                                                <BeginStoryboard>
+                                                                    <Storyboard>
+                                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.3">
+                                                                            <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
+                                                                        </DoubleAnimation>
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </MultiDataTrigger.EnterActions>
+                                                        </MultiDataTrigger>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{Binding Tag, ElementName=DMediaProbe}" Value="Logo" />
+                                                                <Condition Binding="{Binding Tag, ElementName=DShotsMode}" Value="Steam" />
                                                             </MultiDataTrigger.Conditions>
                                                             <MultiDataTrigger.EnterActions>
                                                                 <BeginStoryboard>
@@ -1203,6 +1824,7 @@
                                      jak fokus przycisków, dokładnie na ramce bloku opisu (promień 22). Pod tekstem, więc go nie przygasza.
                                      Wcześniej był tylko kropkowany prostokąt WPF, prawie niewidoczny (zgłoszenie Adriana 01.12.2026). -->
                                 <Border IsHitTestVisible="False" BorderThickness="2" Opacity="0" CornerRadius="22"
+                                        Margin="-16,-14,-14,-14"
                                         BorderBrush="{DynamicResource TkFocusFillBrush}" Background="{StaticResource TkWhite07Brush}"
                                         Effect="{DynamicResource TkFocusGlowEffect}">
                                     <Border.Style>
@@ -1247,7 +1869,7 @@
                                 </Border>
 
                                 <!-- Opis: z prawej obok mediów, bez mediów na całą szerokość, bez opisu (przy mediach) zwinięty -->
-                                <Border Padding="24,18,16,20">
+                                <Border>
                                     <Border.Style>
                                         <Style TargetType="Border" BasedOn="{StaticResource TopBlock}">
                                             <Setter Property="Grid.Column" Value="2" />
@@ -1409,8 +2031,8 @@
                              A / kliknięcie na galerii zrzutów: zrzut na całym ekranie nad mocnym przyciemnieniem (TkZoomOverlayBrush), rozjaśnia się w 350 ms, a przy zamykaniu wygasa w 250 ms.
                              Fokus zostaje w galerii, więc góra / dół dalej zmieniają zrzut; kolejne A, kliknięcie albo wyjście z galerii zamyka.
                              Przycisk „Wstecz” w prawym dolnym rogu stale wygląda na zaznaczony (wskazówka: zamyka się tym samym A / Enter / kliknięciem).
-                             Pełny obraz (DisplayPath, ze Steam 1920×1080) wczytuje się tylko tutaj i tylko przy otwartym powiększeniu
-                             (Content ustawiany wyzwalaczem); do czasu wczytania widać miniaturę (DisplayThumbnail). -->
+                             Pełny obraz (SU: DisplayPath; Steam: FullImage ładowany w tle przez IsAsync=True) wczytuje się tylko tutaj
+                             i tylko przy otwartym powiększeniu (Content ustawiany wyzwalaczem); do czasu wczytania widać miniaturę. -->
                         <Grid x:Name="DShotZoom" Grid.RowSpan="3" Grid.ColumnSpan="7" Background="Transparent">
                             <b:Interaction.Triggers>
                                 <b:EventTrigger EventName="PreviewMouseLeftButtonUp">
@@ -1425,6 +2047,7 @@
                                             <MultiDataTrigger.Conditions>
                                                 <Condition Binding="{Binding Tag, ElementName=DShotsZoomProbe}" Value="1" />
                                                 <Condition Binding="{Binding Tag, ElementName=ShotsFocusProbe}" Value="True" />
+                                                <Condition Binding="{Binding Tag, ElementName=DShotHasSelection}" Value="Yes" />
                                             </MultiDataTrigger.Conditions>
                                             <Setter Property="Visibility" Value="Visible" />
                                             <MultiDataTrigger.EnterActions>
@@ -1466,29 +2089,51 @@
                                         <ContentControl.Style>
                                             <Style TargetType="ContentControl">
                                                 <Setter Property="Content" Value="{x:Null}" />
+                                                <Setter Property="ContentTemplate">
+                                                    <Setter.Value>
+                                                        <DataTemplate>
+                                                            <Grid>
+                                                                <Border CornerRadius="28">
+                                                                    <Border.Background>
+                                                                        <ImageBrush ImageSource="{Binding DisplayThumbnail}" Stretch="UniformToFill" />
+                                                                    </Border.Background>
+                                                                </Border>
+                                                                <Border CornerRadius="28">
+                                                                    <Border.Background>
+                                                                        <ImageBrush ImageSource="{Binding DisplayPath}" Stretch="UniformToFill" />
+                                                                    </Border.Background>
+                                                                </Border>
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding Visibility, ElementName=DShotZoom}" Value="Visible">
                                                         <Setter Property="Content" Value="{Binding SelectedItem, ElementName=DShotsList}" />
                                                     </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Uid, ElementName=DShotsList}" Value="Steam">
+                                                        <Setter Property="ContentTemplate">
+                                                            <Setter.Value>
+                                                                <DataTemplate>
+                                                                    <Grid>
+                                                                        <Border CornerRadius="28">
+                                                                            <Border.Background>
+                                                                                <ImageBrush ImageSource="{Binding ThumbnailImage}" Stretch="UniformToFill" />
+                                                                            </Border.Background>
+                                                                        </Border>
+                                                                        <Border CornerRadius="28">
+                                                                            <Border.Background>
+                                                                                <ImageBrush ImageSource="{Binding FullImage, IsAsync=True}" Stretch="UniformToFill" />
+                                                                            </Border.Background>
+                                                                        </Border>
+                                                                    </Grid>
+                                                                </DataTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
                                         </ContentControl.Style>
-                                        <ContentControl.ContentTemplate>
-                                            <DataTemplate>
-                                                <Grid>
-                                                    <Border CornerRadius="28">
-                                                        <Border.Background>
-                                                            <ImageBrush ImageSource="{Binding DisplayThumbnail}" Stretch="UniformToFill" />
-                                                        </Border.Background>
-                                                    </Border>
-                                                    <Border CornerRadius="28">
-                                                        <Border.Background>
-                                                            <ImageBrush ImageSource="{Binding DisplayPath}" Stretch="UniformToFill" />
-                                                        </Border.Background>
-                                                    </Border>
-                                                </Grid>
-                                            </DataTemplate>
-                                        </ContentControl.ContentTemplate>
                                     </ContentControl>
                                     <Border CornerRadius="28" BorderThickness="3" BorderBrush="{DynamicResource TkLineBrush}" />
                                 </Grid>

@@ -35,7 +35,7 @@
     <sys:String x:Key="LOCGlassniteTimeHoursFormat">{0}時間{1}分</sys:String>
     <sys:String x:Key="LOCGlassniteTimeMinutesFormat">{0}分</sys:String>
     <sys:String x:Key="LOCGlassnitePercentFormat">{0}%</sys:String>
-    <!-- Opcje motywu (Theme Options) -->
+    <!-- Opcje motywu (Glassnite Options) -->
     <sys:String x:Key="LOCGlassniteOptGlass">ガラスの色合い</sys:String>
     <sys:String x:Key="LOCGlassniteOptLarge">大</sys:String>
     <sys:String x:Key="LOCGlassniteOptNormal">標準</sys:String>
@@ -63,8 +63,8 @@
     <sys:String x:Key="LOCGlassniteOptHltbMain">メイン画面の HLTB</sys:String>
     <sys:String x:Key="LOCGlassniteOptHidden">非表示</sys:String>
     <sys:String x:Key="LOCGlassniteOptRail">詳細画面のゲームリスト</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">Theme Options 拡張機能をインストールしてください</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite はこの拡張機能で設定を行います：ガラスの色合い、文字サイズ、ゲームリストの表示、ぼかし、パフォーマンス、HLTB。Playnite のアドオンブラウザーで Theme Options を探してインストールし、Playnite を再起動してください。</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">Glassnite Options 拡張機能をインストールしてください</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite はこの拡張機能で設定を行います：ガラスの色合い、文字サイズ、ゲームリストの表示、ぼかし、パフォーマンス、HLTB。GitHub の Glassnite リリースページから Glassnite Options をダウンロードしてインストールし、Playnite を再起動してください。</sys:String>
     <sys:String x:Key="LOCGlassniteAchievements">実績</sys:String>
     <sys:String x:Key="LOCGlassniteAchUnlocked">解除済み</sys:String>
     <sys:String x:Key="LOCGlassniteAchCompleted">達成</sys:String>
@@ -76,4 +76,5 @@
     <sys:String x:Key="LOCGlassniteOptMedium">中</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">強</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">カード背後のぼかし</sys:String>
+    <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

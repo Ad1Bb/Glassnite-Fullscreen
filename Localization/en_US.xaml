@@ -34,7 +34,7 @@
     <sys:String x:Key="LOCGlassniteLegendPrevNextGame">Previous / next game</sys:String>
     <sys:String x:Key="LOCGlassniteTimeHoursFormat">{0}h {1}m</sys:String>
     <sys:String x:Key="LOCGlassniteTimeMinutesFormat">{0}m</sys:String>
-    <sys:String x:Key="LOCGlassnitePercentFormat">{0}%</sys:String>    <!-- Opcje motywu (Theme Options) -->
+    <sys:String x:Key="LOCGlassnitePercentFormat">{0}%</sys:String>    <!-- Opcje motywu (Glassnite Options) -->
     <sys:String x:Key="LOCGlassniteOptGlass">Glass tone</sys:String>
     <sys:String x:Key="LOCGlassniteOptLarge">Large</sys:String>
     <sys:String x:Key="LOCGlassniteOptNormal">Normal</sys:String>
@@ -62,8 +62,8 @@
     <sys:String x:Key="LOCGlassniteOptHltbMain">HLTB on main screen</sys:String>
     <sys:String x:Key="LOCGlassniteOptHidden">Hidden</sys:String>
     <sys:String x:Key="LOCGlassniteOptRail">Game list in details</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">Install the Theme Options add-on</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite uses it for its settings: glass tone, text size, list style, blur, performance and HLTB. Find Theme Options in Playnite's add-on browser, install it and restart Playnite.</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">Install the Glassnite Options add-on</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite uses it for its settings: glass tone, text size, list style, blur, performance and HLTB. Download Glassnite Options from the Glassnite release page on GitHub, install it and restart Playnite.</sys:String>
     <sys:String x:Key="LOCGlassniteAchievements">Achievements</sys:String>
     <sys:String x:Key="LOCGlassniteAchUnlocked">unlocked</sys:String>
     <sys:String x:Key="LOCGlassniteAchCompleted">completed</sys:String>
@@ -75,4 +75,5 @@
     <sys:String x:Key="LOCGlassniteOptMedium">Medium</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">High</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">Blur behind cards</sys:String>
+    <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

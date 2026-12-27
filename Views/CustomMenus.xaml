@@ -35,6 +35,7 @@
                 </TransformGroup>
             </Setter.Value>
         </Setter>
+        <Setter Property="Uid" Value="{DynamicResource TkWindowShadowState}" />
         <Setter Property="Effect" Value="{DynamicResource TkWindowShadowEffect}" />
         <Setter Property="CornerRadius" Value="28" />
         <Setter Property="Width" Value="440" />
@@ -43,6 +44,9 @@
         <Setter Property="BorderThickness" Value="2" />
         <Setter Property="Padding" Value="6,18,6,18" />
         <Style.Triggers>
+            <Trigger Property="Uid" Value="Off">
+                <Setter Property="Effect" Value="{x:Null}" />
+            </Trigger>
             <EventTrigger RoutedEvent="FrameworkElement.Loaded">
                 <!-- Start po 100 ms (okno jeszcze niewidoczne): pierwsza klatka nowego okna trwa w Playnite ok. 80–110 ms (tworzenie okna i obrazu ekranu głównego pod nim), więc bez tego okno pojawiało się od razu w ok. 2/3 drogi i dopiero potem dojeżdżało (pomiar 03.12.2026). Krzywa i czasy ruchu bez zmian. -->
                 <BeginStoryboard>
@@ -91,6 +95,7 @@
                 </TransformGroup>
             </Setter.Value>
         </Setter>
+        <Setter Property="Uid" Value="{DynamicResource TkWindowShadowState}" />
         <Setter Property="Effect" Value="{DynamicResource TkWindowShadowEffect}" />
         <Setter Property="CornerRadius" Value="28" />
         <Setter Property="Width" Value="440" />
@@ -99,6 +104,9 @@
         <Setter Property="BorderThickness" Value="2" />
         <Setter Property="Padding" Value="6,18,6,18" />
         <Style.Triggers>
+            <Trigger Property="Uid" Value="Off">
+                <Setter Property="Effect" Value="{x:Null}" />
+            </Trigger>
             <EventTrigger RoutedEvent="FrameworkElement.Loaded">
                 <!-- Start po 100 ms (okno jeszcze niewidoczne): pierwsza klatka nowego okna trwa w Playnite ok. 80–110 ms (tworzenie okna i obrazu ekranu głównego pod nim), więc bez tego okno pojawiało się od razu w ok. 2/3 drogi i dopiero potem dojeżdżało (pomiar 03.12.2026). Krzywa i czasy ruchu bez zmian. -->
                 <BeginStoryboard>
@@ -151,6 +159,7 @@
                 </TransformGroup>
             </Setter.Value>
         </Setter>
+        <Setter Property="Uid" Value="{DynamicResource TkWindowShadowState}" />
         <Setter Property="Effect" Value="{DynamicResource TkWindowShadowEffect}" />
         <Setter Property="CornerRadius" Value="28" />
         <Setter Property="Width" Value="440" />
@@ -159,6 +168,9 @@
         <Setter Property="BorderThickness" Value="2" />
         <Setter Property="Padding" Value="6,18,6,18" />
         <Style.Triggers>
+            <Trigger Property="Uid" Value="Off">
+                <Setter Property="Effect" Value="{x:Null}" />
+            </Trigger>
             <EventTrigger RoutedEvent="FrameworkElement.Loaded">
                 <!-- Start po 100 ms (okno jeszcze niewidoczne): pierwsza klatka nowego okna trwa w Playnite ok. 80–110 ms (tworzenie okna i obrazu ekranu głównego pod nim), więc bez tego okno pojawiało się od razu w ok. 2/3 drogi i dopiero potem dojeżdżało (pomiar 03.12.2026). Krzywa i czasy ruchu bez zmian. -->
                 <BeginStoryboard>

@@ -35,7 +35,7 @@
     <sys:String x:Key="LOCGlassniteTimeHoursFormat">{0} h {1} min</sys:String>
     <sys:String x:Key="LOCGlassniteTimeMinutesFormat">{0} min</sys:String>
     <sys:String x:Key="LOCGlassnitePercentFormat">{0} %</sys:String>
-    <!-- Opcje motywu (Theme Options) -->
+    <!-- Opcje motywu (Glassnite Options) -->
     <sys:String x:Key="LOCGlassniteOptGlass">Odstín skla</sys:String>
     <sys:String x:Key="LOCGlassniteOptLarge">Velká</sys:String>
     <sys:String x:Key="LOCGlassniteOptNormal">Normální</sys:String>
@@ -63,8 +63,8 @@
     <sys:String x:Key="LOCGlassniteOptHltbMain">HLTB na hlavní obrazovce</sys:String>
     <sys:String x:Key="LOCGlassniteOptHidden">Skryto</sys:String>
     <sys:String x:Key="LOCGlassniteOptRail">Seznam her v podrobnostech</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">Nainstaluj doplněk Theme Options</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite ho používá pro svá nastavení: odstín skla, velikost textu, seznam her, rozmazání, výkon a HLTB. Najdi Theme Options v prohlížeči doplňků Playnite, nainstaluj ho a restartuj Playnite.</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">Nainstaluj doplněk Glassnite Options</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite ho používá pro svá nastavení: odstín skla, velikost textu, seznam her, rozmazání, výkon a HLTB. Stáhni Glassnite Options ze stránky vydání Glassnite na GitHubu, nainstaluj ho a restartuj Playnite.</sys:String>
     <sys:String x:Key="LOCGlassniteAchievements">Úspěchy</sys:String>
     <sys:String x:Key="LOCGlassniteAchUnlocked">odemčeno</sys:String>
     <sys:String x:Key="LOCGlassniteAchCompleted">dokončeno</sys:String>
@@ -76,4 +76,5 @@
     <sys:String x:Key="LOCGlassniteOptMedium">Střední</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">Silné</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">Rozmazání za kartami</sys:String>
+    <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

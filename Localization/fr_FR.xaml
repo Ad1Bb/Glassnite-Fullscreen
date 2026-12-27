@@ -35,7 +35,7 @@
     <sys:String x:Key="LOCGlassniteTimeHoursFormat">{0} h {1} min</sys:String>
     <sys:String x:Key="LOCGlassniteTimeMinutesFormat">{0} min</sys:String>
     <sys:String x:Key="LOCGlassnitePercentFormat">{0} %</sys:String>
-    <!-- Opcje motywu (Theme Options) -->
+    <!-- Opcje motywu (Glassnite Options) -->
     <sys:String x:Key="LOCGlassniteOptGlass">Teinte du verre</sys:String>
     <sys:String x:Key="LOCGlassniteOptLarge">Grande</sys:String>
     <sys:String x:Key="LOCGlassniteOptNormal">Normale</sys:String>
@@ -63,8 +63,8 @@
     <sys:String x:Key="LOCGlassniteOptHltbMain">HLTB sur l'écran principal</sys:String>
     <sys:String x:Key="LOCGlassniteOptHidden">Masqué</sys:String>
     <sys:String x:Key="LOCGlassniteOptRail">Liste des jeux dans les détails</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">Installez l'extension Theme Options</sys:String>
-    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite l'utilise pour ses réglages : teinte du verre, taille du texte, liste des jeux, flou, performances et HLTB. Cherchez Theme Options dans le navigateur d'extensions de Playnite, installez-la et redémarrez Playnite.</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsTitle">Installez l&apos;extension Glassnite Options</sys:String>
+    <sys:String x:Key="LOCGlassniteThemeOptionsBody">Glassnite l&apos;utilise pour ses réglages : teinte du verre, taille du texte, liste des jeux, flou, performances et HLTB. Téléchargez Glassnite Options sur la page des versions Glassnite sur GitHub, installez-la et redémarrez Playnite.</sys:String>
     <sys:String x:Key="LOCGlassniteAchievements">Succès</sys:String>
     <sys:String x:Key="LOCGlassniteAchUnlocked">débloqués</sys:String>
     <sys:String x:Key="LOCGlassniteAchCompleted">terminé</sys:String>
@@ -76,4 +76,5 @@
     <sys:String x:Key="LOCGlassniteOptMedium">Moyen</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">Fort</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">Flou derrière les cartes</sys:String>
+    <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

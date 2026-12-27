@@ -73,6 +73,7 @@
     <!-- Cień pod tekstem w kartach (szkło jasne lub przydymione) -->
     <DropShadowEffect x:Key="TkCardTextEffect" ShadowDepth="1" Direction="270" BlurRadius="6" Color="#FF000000" Opacity="0.5" />
     <sys:Boolean x:Key="TkTextShadowEnabled">True</sys:Boolean>
+    <sys:String x:Key="TkTextShadowState">On</sys:String>
     
     <!-- Klucze motywu Default przemapowane na role (okna i kontrolki, których motyw nie przerabia) -->
     <Color x:Key="TextColor">#FFFFFFFF</Color>
@@ -125,15 +126,15 @@
     <SolidColorBrush x:Key="TkListStatusBrush" Color="#FFD2D2D2" />
     <!-- Linia statusu w wariantach listy (szara, 19): wyraźniejszy cień niż TkCardTextEffect, bo na jasnym szkle ginęła (prośba Adriana 04.12.2026) -->
     <DropShadowEffect x:Key="TkListStatusTextEffect" ShadowDepth="1" Direction="270" BlurRadius="4" Color="#FF000000" Opacity="0.85" />
-    <!-- Wariant listy: Default (TkGameRowTemplate), Zoom (powiększony wiersz), Pills (pigułki).
+    <!-- Wariant listy: BannerBg (domyślny — Wiersze z tłem, TkGameRowBannerBgTemplate), Default (Standardowa, TkGameRowTemplate), Zoom, Pills, Banner, Score.
          Podmieniają go Options\List*.xaml. -->
-    <sys:String x:Key="TkListVariant">Default</sys:String>
+    <sys:String x:Key="TkListVariant">BannerBg</sys:String>
     <!-- Wysokość zaznaczonego i zwykłego wiersza wariantu razem z odstępem (Options\List*.xaml). Lista (Main.xaml, ListScroll)
          nie daje się przewinąć dalej niż do miejsca, w którym zaznaczona ostatnia gra stoi na dole: przy szybkim ruchu w dół
          WPF przewijał o jeden wiersz za daleko (poprzedni wiersz był jeszcze duży) i pod ostatnią grą zostawała dziura.
-         0 = bez ograniczenia (lista standardowa). -->
-    <sys:Double x:Key="TkListEndBig">0</sys:Double>
-    <sys:Double x:Key="TkListEndSmall">1</sys:Double>
+         Domyślne 220 / 106 = BannerBg (zaznaczony 210 + 10, zwykły 96 + 10); 0 / 1 = bez ograniczenia (lista standardowa, Options\ListStandard.xaml). -->
+    <sys:Double x:Key="TkListEndBig">220</sys:Double>
+    <sys:Double x:Key="TkListEndSmall">106</sys:Double>
     <!-- Warianty kart (Banner / Score, 05.12.2026; Glass usunięty): trzy karty, aktywna zawsze w środku (Main.xaml, ListScroll).
          TkListEndBig < 0 włącza ten tryb: −156 = krok listy (karta 140 + odstęp 16); lista przewija się o całe wiersze na (numer − 1), na końcach bez pustego miejsca,
          płynny przejazd 200 ms to przesunięcie panelu listy (Views\Main.xaml, ListPanel). Wysokość listy 706 (3 karty), bez zanikania u dołu.
@@ -231,10 +232,23 @@
 
     <!-- ===== Siatka ===== -->
 
-    <!-- ===== Opcje (wartości domyślne; nadpisuje je Theme Options) ===== -->
+    <!-- ===== Opcje (wartości domyślne; nadpisuje je Glassnite Options) ===== -->
+    <!-- Kontrakt z dodatkiem Glassnite Options (wartości domyślne na wypadek braku dodatku) -->
+    <sys:Boolean x:Key="TkOptionsInstalled">False</sys:Boolean>
+    <Visibility x:Key="TkOptionsButtonVisibility">Collapsed</Visibility>
+    <Visibility x:Key="TkOptionsMissingVisibility">Visible</Visibility>
+    <Visibility x:Key="TkOptionsOverlayVisibility">Visible</Visibility>
+    <!-- Automatyczne przyciemnienie bardzo jasnych tapet (nadpisuje Glassnite Options przez AdaptiveBackdrop; bez dodatku przezroczyste) -->
+    <SolidColorBrush x:Key="TkBackgroundDimBrush" Color="#00000000" />
+    <Visibility x:Key="TkUpdateBadgeVisibility">Collapsed</Visibility>
+    <x:Null x:Key="TkOpenOptionsCommand" />
+    <x:Null x:Key="TkShowUpdateCommand" />
+    <!-- Ikona Glassnite Options (trzy suwaki, taka sama jak GdOptionsIconGeometry w Glassnite Desktop) -->
+    <Geometry x:Key="TkOptionsIconGeometry">M2,5 H6 M10,5 H20 M8,3 A2,2 0 1 1 8,7 A2,2 0 1 1 8,3 Z M2,11 H12 M16,11 H20 M14,9 A2,2 0 1 1 14,13 A2,2 0 1 1 14,9 Z M2,17 H8 M12,17 H20 M10,15 A2,2 0 1 1 10,19 A2,2 0 1 1 10,15 Z</Geometry>
     <!-- Efekty: Pełne / Lekki tryb -->
     <Visibility x:Key="TkGlassLayersVisibility">Visible</Visibility>
     <Visibility x:Key="TkLightModeVisibility">Collapsed</Visibility>
+    <sys:String x:Key="TkWindowShadowState">On</sys:String>
     <!-- Pasek HLTB na ekranie głównym: Fabuła / Fabuła + dodatki / 100% / Ukryty -->
     <Visibility x:Key="TkHltbMainVisibility">Visible</Visibility>
     <Visibility x:Key="TkHltbExtraVisibility">Collapsed</Visibility>
@@ -262,7 +276,7 @@
     <sys:Double x:Key="TkMainRightBottomH">458</sys:Double>
     <sys:Double x:Key="TkMainRightTopOpacity">1</sys:Double>
     <!-- Rozmycie tła w kartach (Double, bo BlurEffect.Radius jest typu double). Wartość domyślna; inne daje grupa
-         presetów Theme Options „Rozmycie za kartami” (Options\Blur*.xaml). Krycie tintu kart jest stałe, 100% (od 04.12.2026). -->
+         presetów Glassnite Options „Rozmycie za kartami” (Options\Blur*.xaml). Krycie tintu kart jest stałe, 100% (od 04.12.2026). -->
     <sys:Double x:Key="TkGlassBlur">40</sys:Double>
     <!-- Przenikanie tła gry przy zmianie gry (ostre tło i rozmyte w kartach): True = przenikanie 0,5 s (czas na sztywno
          w Playnite), False = tło podmienia się od razu. Próba z False (26.11.2026) cofnięta na prośbę Adriana. -->
@@ -309,12 +323,18 @@
     </Style>
     <Style TargetType="TextBlock" BasedOn="{StaticResource TextBlockBaseStyle}" />
 
-    <!-- Tekst w kartach: w palecie Naturalny dostaje cień (TkCardTextEffect) -->
+    <!-- Tekst w kartach: w palecie Naturalny i Przydymiony dostaje cień (TkCardTextEffect), w Ciemnym wyłączony przez TkTextShadowState=Off -->
     <Style x:Key="TkCardText" TargetType="TextBlock" BasedOn="{StaticResource TkTextBase}">
         <Setter Property="FontSize" Value="{DynamicResource TkFont21}" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="Uid" Value="{DynamicResource TkTextShadowState}" />
         <Setter Property="Effect" Value="{DynamicResource TkCardTextEffect}" />
         <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
+        <Style.Triggers>
+            <Trigger Property="Uid" Value="Off">
+                <Setter Property="Effect" Value="{x:Null}" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
     <Style x:Key="TkCardTextMuted" TargetType="TextBlock" BasedOn="{StaticResource TkCardText}">
         <Setter Property="Foreground" Value="{DynamicResource TkTextMutedBrush}" />
@@ -492,6 +512,10 @@
         <Setter Property="Padding" Value="0" />
         <Setter Property="Background" Value="#43616161" />
         <Setter Property="BorderBrush" Value="{StaticResource TkWhite22Brush}" />
+    </Style>
+    <!-- Dedykowany przycisk ustawień motywu Glassnite Options (obok ikon Playnite, lekko wyróżniony obwódką) -->
+    <Style x:Key="TkOptionsIconButton" TargetType="ButtonEx" BasedOn="{StaticResource TkIconButton}">
+        <Setter Property="BorderBrush" Value="{StaticResource TkWhite34Brush}" />
     </Style>
     <!-- Pozycja listy w oknach (menu, ustawienia): pigułka min. 56, wyrównanie do lewej -->
 
@@ -1166,6 +1190,18 @@
         </DataTemplate.Triggers>
     </DataTemplate>
 
+    <!-- Integracja Feelings! na liście gier: neutralne, niewypełnione kółeczko przy nazwie archetypu pod tytułem gry
+         (bez pigułek i otoczek, spójne z linią metadanych w Backdrop). Znika całkowicie bez oceny lub bez wtyczki. -->
+    <Style x:Key="TkFeelingsNeutralDot" TargetType="Ellipse">
+        <Setter Property="Width" Value="7" />
+        <Setter Property="Height" Value="7" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Fill" Value="Transparent" />
+        <Setter Property="Stroke" Value="{StaticResource TkListStatusBrush}" />
+        <Setter Property="StrokeThickness" Value="1.4" />
+        <Setter Property="Opacity" Value="0.78" />
+    </Style>
+
     <!-- ===== Wariant listy „Powiększony wiersz” (TkListVariant = Zoom; specyfikacja Adriana 04.12.2026) =====
          Zwykły: wys. 96, ikona 60 (promień 14), tytuł 22, bez tła.
          Między wierszami pozioma linia jak w „Pigułkach” (8 odstępu, żeby 5 wierszy + zaznaczony mieściło się w liście).
@@ -1193,7 +1229,7 @@
                         </Border.Background>
                     </Border>
                 </Grid>
-                <StackPanel Grid.Column="1" Margin="18,0,18,0" VerticalAlignment="Center">
+                <StackPanel x:Name="TitleStack" Grid.Column="1" Margin="18,0,18,0" VerticalAlignment="Center">
                     <TextBlock x:Name="Name" Text="{Binding DisplayName}" Style="{StaticResource TkCardText}"
                                FontSize="{DynamicResource TkFont22}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
                                LineStackingStrategy="BlockLineHeight"
@@ -1216,6 +1252,30 @@
                         <TextBlock x:Name="StNever" Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont19}" Effect="{DynamicResource TkListStatusTextEffect}"
                                    Foreground="{StaticResource TkListStatusBrush}" Text="{DynamicResource LOCGlassniteNeverLaunchedShort}" Visibility="Collapsed" />
                     </StackPanel>
+                    <!-- Linia archetypu Feelings! bezpośrednio pod tytułem/statusem (bez pigułki i ramki; Viewbox skaluje tylko w dół, więc długi tekst zawsze widać w całości bez wielokropka) -->
+                    <Viewbox x:Name="FeelingsLine" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left"
+                             Margin="0,3,-14,0" Opacity="0.88">
+                        <Viewbox.Style>
+                            <Style TargetType="Viewbox">
+                                <Setter Property="Visibility" Value="Visible" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=FeelingsArchetype}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Text, ElementName=FeelingsArchetype}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Viewbox.Style>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="FeelingsDot" Style="{StaticResource TkFeelingsNeutralDot}" Margin="0,1,7,0" />
+                            <TextBlock x:Name="FeelingsArchetype" Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont18}"
+                                       Foreground="{StaticResource TkListStatusBrush}" Effect="{DynamicResource TkListStatusTextEffect}"
+                                       TextTrimming="None" VerticalAlignment="Center"
+                                       Text="{Binding Id, Mode=OneWay, Converter={PluginConverter Plugin=Feelings, Converter=GameIdToArchetypeConverter}, FallbackValue='', TargetNullValue=''}" />
+                        </StackPanel>
+                    </Viewbox>
                 </StackPanel>
             </Grid>
         </Grid>
@@ -1243,6 +1303,11 @@
                 <Setter TargetName="Status" Property="Visibility" Value="Visible" />
                 <Setter TargetName="IconFallback" Property="CornerRadius" Value="22" />
                 <Setter TargetName="IconImage" Property="CornerRadius" Value="22" />
+                <Setter TargetName="FeelingsLine" Property="Margin" Value="0,5,-14,0" />
+                <Setter TargetName="FeelingsLine" Property="Opacity" Value="0.95" />
+                <Setter TargetName="FeelingsDot" Property="Width" Value="8" />
+                <Setter TargetName="FeelingsDot" Property="Height" Value="8" />
+                <Setter TargetName="FeelingsArchetype" Property="FontSize" Value="{DynamicResource TkFont19}" />
                 <DataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
@@ -1337,7 +1402,7 @@
                             </Ellipse.Fill>
                         </Ellipse>
                     </Grid>
-                    <StackPanel Grid.Column="1" Margin="18,0,18,0" VerticalAlignment="Center">
+                    <StackPanel x:Name="TitleStack" Grid.Column="1" Margin="18,0,18,0" VerticalAlignment="Center">
                         <TextBlock x:Name="Name" Text="{Binding DisplayName}" Style="{StaticResource TkCardText}"
                                    FontSize="{DynamicResource TkFont22}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
                                    LineStackingStrategy="BlockLineHeight"
@@ -1366,6 +1431,30 @@
                             <TextBlock x:Name="StNever" Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont19}" Effect="{DynamicResource TkListStatusTextEffect}"
                                        Foreground="{Binding (TextElement.Foreground), ElementName=Status}" Text="{DynamicResource LOCGlassniteNeverLaunchedShort}" Visibility="Collapsed" />
                         </StackPanel>
+                        <!-- Linia archetypu Feelings! bezpośrednio pod tytułem/statusem (bez pigułki i ramki; Viewbox skaluje tylko w dół, więc długi tekst zawsze widać w całości bez wielokropka) -->
+                        <Viewbox x:Name="FeelingsLine" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left"
+                                 Margin="0,2,-14,0" Opacity="0.88">
+                            <Viewbox.Style>
+                                <Style TargetType="Viewbox">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=FeelingsArchetype}" Value="">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Text, ElementName=FeelingsArchetype}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Viewbox.Style>
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse x:Name="FeelingsDot" Style="{StaticResource TkFeelingsNeutralDot}" Margin="0,1,7,0" />
+                                <TextBlock x:Name="FeelingsArchetype" Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont18}"
+                                           Foreground="{StaticResource TkListStatusBrush}" Effect="{DynamicResource TkListStatusTextEffect}"
+                                           TextTrimming="None" VerticalAlignment="Center"
+                                           Text="{Binding Id, Mode=OneWay, Converter={PluginConverter Plugin=Feelings, Converter=GameIdToArchetypeConverter}, FallbackValue='', TargetNullValue=''}" />
+                            </StackPanel>
+                        </Viewbox>
                     </StackPanel>
                 </Grid>
             </Border>
@@ -1392,6 +1481,11 @@
                 <Setter TargetName="Name" Property="TextWrapping" Value="Wrap" />
                 <Setter TargetName="Status" Property="Visibility" Value="Visible" />
                 <Setter TargetName="Pill" Property="CornerRadius" Value="40" />
+                <Setter TargetName="FeelingsLine" Property="Margin" Value="0,5,-14,0" />
+                <Setter TargetName="FeelingsLine" Property="Opacity" Value="0.95" />
+                <Setter TargetName="FeelingsDot" Property="Width" Value="8" />
+                <Setter TargetName="FeelingsDot" Property="Height" Value="8" />
+                <Setter TargetName="FeelingsArchetype" Property="FontSize" Value="{DynamicResource TkFont19}" />
                 <DataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
@@ -1494,7 +1588,7 @@
                             </Border.Background>
                         </Border>
                     </Grid>
-                    <StackPanel Grid.Column="1" Margin="18,0,18,0" VerticalAlignment="Center">
+                    <StackPanel x:Name="TitleStack" Grid.Column="1" Margin="18,0,18,0" VerticalAlignment="Center">
                         <TextBlock x:Name="Name" Text="{Binding DisplayName}" Style="{StaticResource TkCardText}" Foreground="{StaticResource TkWhiteBrush}"
                                    FontSize="{DynamicResource TkFont22}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
                                    LineStackingStrategy="BlockLineHeight"
@@ -1507,6 +1601,30 @@
                             <TextBlock x:Name="StTime" Style="{StaticResource TkPlaytimeText}" FontSize="{DynamicResource TkFont19}" Foreground="{StaticResource TkWhite85Brush}" Effect="{DynamicResource TkListStatusTextEffect}" Tag="{Binding Playtime}" />
                             <TextBlock x:Name="StNever" Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont19}" Foreground="{StaticResource TkWhite85Brush}" Effect="{DynamicResource TkListStatusTextEffect}" Text="{DynamicResource LOCGlassniteNeverLaunchedShort}" Visibility="Collapsed" />
                         </StackPanel>
+                        <!-- Linia archetypu Feelings! bezpośrednio pod tytułem/statusem (bez pigułki i ramki; Viewbox skaluje tylko w dół, więc długi tekst zawsze widać w całości bez wielokropka) -->
+                        <Viewbox x:Name="FeelingsLine" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left"
+                                 Margin="0,3,-14,0" Opacity="0.88">
+                            <Viewbox.Style>
+                                <Style TargetType="Viewbox">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=FeelingsArchetype}" Value="">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Text, ElementName=FeelingsArchetype}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Viewbox.Style>
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse x:Name="FeelingsDot" Style="{StaticResource TkFeelingsNeutralDot}" Margin="0,1,7,0" />
+                                <TextBlock x:Name="FeelingsArchetype" Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont18}"
+                                           Foreground="{StaticResource TkListStatusBrush}" Effect="{DynamicResource TkListStatusTextEffect}"
+                                           TextTrimming="None" VerticalAlignment="Center"
+                                           Text="{Binding Id, Mode=OneWay, Converter={PluginConverter Plugin=Feelings, Converter=GameIdToArchetypeConverter}, FallbackValue='', TargetNullValue=''}" />
+                            </StackPanel>
+                        </Viewbox>
                     </StackPanel>
                 </Grid>
             </Grid>
@@ -1530,6 +1648,13 @@
                 <Setter TargetName="Name" Property="FontWeight" Value="SemiBold" />
                 <Setter TargetName="Name" Property="TextWrapping" Value="Wrap" />
                 <Setter TargetName="Status" Property="Visibility" Value="Visible" />
+                <Setter TargetName="FeelingsLine" Property="Margin" Value="0,5,-14,0" />
+                <Setter TargetName="FeelingsLine" Property="Opacity" Value="0.95" />
+                <Setter TargetName="FeelingsDot" Property="Width" Value="8" />
+                <Setter TargetName="FeelingsDot" Property="Height" Value="8" />
+                <Setter TargetName="FeelingsDot" Property="Stroke" Value="{StaticResource TkWhite85Brush}" />
+                <Setter TargetName="FeelingsArchetype" Property="FontSize" Value="{DynamicResource TkFont19}" />
+                <Setter TargetName="FeelingsArchetype" Property="Foreground" Value="{StaticResource TkWhite85Brush}" />
                 <DataTrigger.EnterActions>
                     <BeginStoryboard>
                         <Storyboard>
@@ -1671,6 +1796,30 @@
                                 <TextBlock x:Name="MYear" Grid.Column="4" Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont19}" Foreground="{StaticResource TkCardMetaBrush}" Effect="{DynamicResource TkListStatusTextEffect}"
                                            Text="{Binding ReleaseYear, TargetNullValue='', FallbackValue=''}" />
                             </Grid>
+                            <!-- Linia archetypu Feelings! bezpośrednio pod metadanymi (bez pigułki i ramki; Viewbox skaluje tylko w dół, więc długi tekst zawsze widać w całości bez wielokropka) -->
+                            <Viewbox x:Name="FeelingsLine" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left"
+                                     Margin="0,2,-14,0" Opacity="0.88">
+                                <Viewbox.Style>
+                                    <Style TargetType="Viewbox">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, ElementName=FeelingsArchetype}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Text, ElementName=FeelingsArchetype}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Viewbox.Style>
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="FeelingsDot" Style="{StaticResource TkFeelingsNeutralDot}" Margin="0,1,7,0" />
+                                    <TextBlock x:Name="FeelingsArchetype" Style="{StaticResource TkCardText}" FontSize="{DynamicResource TkFont18}"
+                                               Foreground="{StaticResource TkCardMetaBrush}" Effect="{DynamicResource TkListStatusTextEffect}"
+                                               TextTrimming="None" VerticalAlignment="Center"
+                                               Text="{Binding Id, Mode=OneWay, Converter={PluginConverter Plugin=Feelings, Converter=GameIdToArchetypeConverter}, FallbackValue='', TargetNullValue=''}" />
+                                </StackPanel>
+                            </Viewbox>
                         </StackPanel>
                         <Grid Grid.Column="2" VerticalAlignment="Center">
                             <!-- Ocena: koło 56 → 110, obwódka 3 → 6, poświata przy aktywnej -->
@@ -2019,7 +2168,7 @@
                 <Setter TargetName="SumPlat" Property="Visibility" Value="Collapsed" />
                 <Setter TargetName="SumDot2" Property="Visibility" Value="Collapsed" />
             </Trigger>
-            <!-- Karty z tłem, aktywna karta: tytuł i podtytuł wyśrodkowane, zamiast kafelków i etykiet jedna pigułka na dole -->
+            <!-- Karty z tłem, aktywna karta: tytuł, podtytuł i Feelings! wyśrodkowane, zamiast kafelków i etykiet jedna pigułka na dole -->
             <MultiDataTrigger>
                 <MultiDataTrigger.Conditions>
                     <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True" />
@@ -2030,8 +2179,14 @@
                 <Setter TargetName="TitleBlock" Property="HorizontalAlignment" Value="Center" />
                 <Setter TargetName="Name" Property="TextAlignment" Value="Center" />
                 <Setter TargetName="MetaLine" Property="HorizontalAlignment" Value="Center" />
+                <Setter TargetName="FeelingsLine" Property="HorizontalAlignment" Value="Center" />
+                <Setter TargetName="FeelingsLine" Property="Margin" Value="-8,5,-12,0" />
+                <Setter TargetName="FeelingsLine" Property="Opacity" Value="0.95" />
+                <Setter TargetName="FeelingsDot" Property="Width" Value="8" />
+                <Setter TargetName="FeelingsDot" Property="Height" Value="8" />
+                <Setter TargetName="FeelingsArchetype" Property="FontSize" Value="{DynamicResource TkFont19}" />
             </MultiDataTrigger>
-            <!-- Karty ze szczegółami, aktywna karta: pod tytułem tylko biblioteka (gatunek i rok są niżej w tabeli) -->
+            <!-- Karty ze szczegółami, aktywna karta: pod tytułem biblioteka i archetyp Feelings! (gatunek i rok są niżej w tabeli) -->
             <MultiDataTrigger>
                 <MultiDataTrigger.Conditions>
                     <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True" />
@@ -2041,6 +2196,11 @@
                 <Setter TargetName="MGenre" Property="Visibility" Value="Collapsed" />
                 <Setter TargetName="MDot2" Property="Visibility" Value="Collapsed" />
                 <Setter TargetName="MYear" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="FeelingsLine" Property="Margin" Value="0,6,-14,0" />
+                <Setter TargetName="FeelingsLine" Property="Opacity" Value="0.95" />
+                <Setter TargetName="FeelingsDot" Property="Width" Value="8" />
+                <Setter TargetName="FeelingsDot" Property="Height" Value="8" />
+                <Setter TargetName="FeelingsArchetype" Property="FontSize" Value="{DynamicResource TkFont19}" />
             </MultiDataTrigger>
             <!-- Aktywna karta, gdy lista nie ma fokusu (fokus logiczny, jak w pozostałych wariantach): obwódka przygasa -->
             <MultiDataTrigger>
@@ -2273,10 +2433,11 @@
         <Setter Property="IsHitTestVisible" Value="False" />
     </Style>
 
-    <!-- ===== Galeria zrzutów ekranu (dodatek Screenshot Utilities, HerrKnarz, np. z dostawcą Steam) =====
-         Własny wygląd motywu, bez kontrolek dodatku: lista zrzutów to ItemsSource (kolekcja obiektów Screenshot
-         z PluginSettings CurrentScreenshotGroups[n].Screenshots), obraz to DisplayThumbnail zaznaczonego zrzutu
-         (miniatura: ze Steam 600×338, więc dekodowanie jest tanie; pełnych obrazów 1920×1080 galeria nie wczytuje).
+    <!-- ===== Galeria zrzutów ekranu (Screenshot Utilities / Steam Store Screenshots Viewer) =====
+         Własny wygląd motywu, bez kontrolek dodatku: lista zrzutów to ItemsSource (Screenshot Utilities: kolekcja
+         Screenshot z CurrentScreenshotGroups[n].Screenshots, obraz DisplayThumbnail; Steam Store Screenshots Viewer:
+         CollectionViewSource z Content.Screenshots ukrytej kontrolki, Uid="Steam", obraz ThumbnailImage).
+         Pełny obraz wczytuje się dopiero w powiększeniu (DShotZoom w Views\GameDetails.xaml).
          Galeria wypełnia miejsce, które dostanie: obraz przycięty do proporcji miejsca, promień 16, krycie TkMediaOpacity
          jak ikony osiągnięć; przy fokusie odkrywa się do pełnego krycia (600 ms) razem z białą ramką (160 ms).
          Pad: fokus stoi na zaznaczonym zrzucie (elemencie listy), góra / dół zmieniają zrzut, lewo / prawo wychodzą z galerii.
@@ -2370,12 +2531,19 @@
                             <Grid x:Name="Shots" Opacity="{DynamicResource TkMediaOpacity}">
                                 <Border CornerRadius="16" Background="{StaticResource TkBlack30Brush}" />
                                 <!-- Nowy zrzut narasta od 35% w 280 ms po zmianie zaznaczenia (krycie z ScrollViewer.PanningRatio listy) -->
-                                <Border CornerRadius="16" Opacity="{Binding (ScrollViewer.PanningRatio), RelativeSource={RelativeSource TemplatedParent}}">
-                                    <Border.Background>
-                                        <ImageBrush ImageSource="{Binding SelectedItem.DisplayThumbnail, RelativeSource={RelativeSource TemplatedParent}}"
-                                                    Stretch="UniformToFill" />
-                                    </Border.Background>
-                                </Border>
+                                <ContentControl x:Name="ShotPreview" Focusable="False" IsTabStop="False"
+                                                Content="{Binding SelectedItem, RelativeSource={RelativeSource TemplatedParent}}"
+                                                Opacity="{Binding (ScrollViewer.PanningRatio), RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ContentControl.ContentTemplate>
+                                        <DataTemplate>
+                                            <Border CornerRadius="16">
+                                                <Border.Background>
+                                                    <ImageBrush ImageSource="{Binding DisplayThumbnail}" Stretch="UniformToFill" />
+                                                </Border.Background>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ContentControl.ContentTemplate>
+                                </ContentControl>
                             </Grid>
                             <Border CornerRadius="16" BorderThickness="2" BorderBrush="{DynamicResource TkLineBrush}" />
                             <!-- Kropki (elementy listy) pionowo w ciemnej pigułce z obwódką z prawej; przy wielu zrzutach pigułka
@@ -2392,6 +2560,20 @@
                         </Grid>
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <!-- Steam Store Screenshots Viewer: lekka miniatura z pamięci (pełny obraz dopiero w powiększeniu z IsAsync=True) -->
+                        <Trigger Property="Uid" Value="Steam">
+                            <Setter TargetName="ShotPreview" Property="ContentTemplate">
+                                <Setter.Value>
+                                    <DataTemplate>
+                                        <Border CornerRadius="16">
+                                            <Border.Background>
+                                                <ImageBrush ImageSource="{Binding ThumbnailImage}" Stretch="UniformToFill" />
+                                            </Border.Background>
+                                        </Border>
+                                    </DataTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
                         <!-- Animacja na samej liście (ScrollViewer.PanningRatio, nieużywana tu wartość 0–1): SelectionChanged przychodzi
                              już przy wczytaniu, zanim szablon ma elementy, a TargetName wywracał widok. Nie Binding.TargetUpdated:
                              to zdarzenie wędruje w górę i odpalało animacje zmiany gry w szczegółach. -->
