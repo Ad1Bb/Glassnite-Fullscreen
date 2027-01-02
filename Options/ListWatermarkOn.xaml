@@ -1,0 +1,7 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Glassnite · preset Glassnite Options: znak wodny ikony launchera po prawej stronie wierszy listy gier
+         (działa we wszystkich 6 stylach listy gier). Wartość domyślna („Off”) jest w Constants.xaml. -->
+    <sys:String x:Key="TkListLauncherWatermark">On</sys:String>
+</ResourceDictionary>

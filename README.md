@@ -3,7 +3,7 @@
 <p align="center"><b>Frosted-glass fullscreen theme for Playnite 10.</b></p>
 
 <p align="center">
-  <a href="https://github.com/Ad1Bb/Glassnite-Fullscreen/releases/latest">Download v1.1.0</a> ·
+  <a href="https://github.com/Ad1Bb/Glassnite-Fullscreen/releases/latest">Download v1.5.0</a> ·
   <a href="https://github.com/Ad1Bb/Glassnite-Fullscreen/issues">Report an issue</a> ·
   <a href="https://github.com/Ad1Bb/Glassnite-Desktop">Glassnite Desktop</a>
 </p>
@@ -62,6 +62,7 @@ An optional companion extension shared by **Glassnite Fullscreen** and **Glassni
 | Blur behind cards | Low, Medium, High | Medium |
 | Performance | Quality, Speed (no blur or window shadows) | Quality |
 | Game list style | Standard, Large icon, Capsules, Backdrop rows, Backdrop cards, Detail cards | Backdrop rows |
+| Launcher icon watermark | Off, On | Off |
 | HLTB on main screen | Main story, Main + extras, 100%, Hidden | Main story |
 | Game list in details | On, Off | On |
 
@@ -120,11 +121,11 @@ Requires **Playnite 10** (Fullscreen Theme API `2.10.0`). Every extension below 
 
 ## Installation
 
-1. Download `Glassnite_1_1_0.pthm` and `GlassniteOptions_1_1_0.pext` from [the latest release](https://github.com/Ad1Bb/Glassnite-Fullscreen/releases/latest).
+1. Download `Glassnite_1_5_0.pthm` and `GlassniteOptions_1_5_0.pext` from [the latest release](https://github.com/Ad1Bb/Glassnite-Fullscreen/releases/latest).
 2. Drag each file onto the Playnite window (or open it with Playnite) and confirm installation.
 3. Select **Glassnite** as the fullscreen theme: in Fullscreen under **Settings → Visuals**, or in Desktop under **Settings → Appearance → Fullscreen**. Restart Fullscreen if Playnite asks.
 
-> **Upgrading from 1.0.0:** Glassnite 1.1.0 uses **Glassnite Options** instead of *Theme Options*. You no longer need *Theme Options* for Glassnite (and if you also use Glassnite Desktop, the same `GlassniteOptions_1_1_0.pext` powers both modes).
+> **Upgrading from 1.0.0:** Glassnite 1.5.0 uses **Glassnite Options** instead of *Theme Options*. You no longer need *Theme Options* for Glassnite (and if you also use Glassnite Desktop, the same `GlassniteOptions_1_5_0.pext` powers both modes).
 
 To install manually, extract the `.pthm` file (it is a ZIP archive) into `Themes\Fullscreen\Glassnite` in your Playnite data folder.
 

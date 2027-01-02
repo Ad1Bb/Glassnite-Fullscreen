@@ -76,5 +76,6 @@
     <sys:String x:Key="LOCGlassniteOptMedium">中</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">強</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">カード背後のぼかし</sys:String>
+    <sys:String x:Key="LOCGlassniteOptListWatermark">ランチャーの透かしアイコン</sys:String>
     <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

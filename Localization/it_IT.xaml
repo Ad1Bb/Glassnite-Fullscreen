@@ -76,5 +76,6 @@
     <sys:String x:Key="LOCGlassniteOptMedium">Media</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">Alta</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">Sfocatura dietro le schede</sys:String>
+    <sys:String x:Key="LOCGlassniteOptListWatermark">Filigrana del launcher</sys:String>
     <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

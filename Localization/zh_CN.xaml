@@ -76,5 +76,6 @@
     <sys:String x:Key="LOCGlassniteOptMedium">中</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">强</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">卡片背后模糊</sys:String>
+    <sys:String x:Key="LOCGlassniteOptListWatermark">启动器图标水印</sys:String>
     <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

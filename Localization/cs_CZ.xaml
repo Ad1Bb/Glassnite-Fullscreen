@@ -76,5 +76,6 @@
     <sys:String x:Key="LOCGlassniteOptMedium">Střední</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">Silné</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">Rozmazání za kartami</sys:String>
+    <sys:String x:Key="LOCGlassniteOptListWatermark">Vodoznak launcheru</sys:String>
     <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

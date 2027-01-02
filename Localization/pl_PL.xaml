@@ -75,5 +75,6 @@
     <sys:String x:Key="LOCGlassniteOptMedium">Średnie</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">Mocne</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">Rozmycie za kartami</sys:String>
+    <sys:String x:Key="LOCGlassniteOptListWatermark">Znak wodny launchera</sys:String>
     <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

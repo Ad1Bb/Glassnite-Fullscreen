@@ -76,5 +76,6 @@
     <sys:String x:Key="LOCGlassniteOptMedium">Médio</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">Alto</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">Desfoque atrás dos cartões</sys:String>
+    <sys:String x:Key="LOCGlassniteOptListWatermark">Marca d'água do launcher</sys:String>
     <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

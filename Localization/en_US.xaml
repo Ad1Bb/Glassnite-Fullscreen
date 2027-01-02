@@ -75,5 +75,6 @@
     <sys:String x:Key="LOCGlassniteOptMedium">Medium</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">High</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">Blur behind cards</sys:String>
+    <sys:String x:Key="LOCGlassniteOptListWatermark">Launcher icon watermark</sys:String>
     <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>

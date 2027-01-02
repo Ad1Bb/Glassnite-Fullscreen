@@ -76,5 +76,6 @@
     <sys:String x:Key="LOCGlassniteOptMedium">Середнє</sys:String>
     <sys:String x:Key="LOCGlassniteOptHigh">Сильне</sys:String>
     <sys:String x:Key="LOCGlassniteOptBackgroundBlur">Розмиття за картками</sys:String>
+    <sys:String x:Key="LOCGlassniteOptListWatermark">Водяний знак лаунчера</sys:String>
     <sys:String x:Key="LOCGlassniteOptionsButton">Glassnite Options</sys:String>
 </ResourceDictionary>
